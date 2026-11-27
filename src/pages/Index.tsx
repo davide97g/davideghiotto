@@ -4,6 +4,7 @@ import ChannelSection from "@/components/portfolio/ChannelSection";
 import CoversSection from "@/components/portfolio/CoversSection";
 import Footer from "@/components/portfolio/Footer";
 import HeroSection from "@/components/portfolio/HeroSection";
+import GamesChallenge from "@/components/portfolio/GamesChallenge";
 import JournalSection from "@/components/portfolio/JournalSection";
 import PrintsSection from "@/components/portfolio/PrintsSection";
 import PathSection from "@/components/portfolio/PathSection";
@@ -47,6 +48,7 @@ export default function Index() {
         <CoversSection />
         <Marquee items={terms} className="marquee-invert" duration={40} />
         <HeroSection />
+        <GamesChallenge />
         <ChannelSection />
         <WorkSection />
         <PrintsSection />

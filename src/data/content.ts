@@ -183,6 +183,27 @@ export const ui = {
     hint: { en: "Tap a cover to open it", it: "Tocca una copertina per aprirla" },
     close: { en: "Close", it: "Chiudi" },
   },
+  games: {
+    label: { en: "December challenge", it: "Sfida di dicembre" },
+    title: {
+      en: "One game from my childhood a day, until New Year's Eve.",
+      it: "Un videogioco della mia infanzia al giorno, fino a capodanno.",
+    },
+    lead: {
+      en: "From 1 to 31 December an advent calendar opens one door a day, and behind it is a game rebuilt with AI, playable in the browser. Whoever sets the high score ends up in the next day's video.",
+      it: "Dal 1 al 31 dicembre un calendario dell'avvento apre una casella al giorno, e dentro c'è un gioco rifatto con l'AI, da giocare nel browser. Chi fa il record finisce nel video del giorno dopo.",
+    },
+    cta: { en: "Open the calendar", it: "Apri il calendario" },
+    first: { en: "Day 1: La Torre dell'Hype", it: "Giorno 1: La Torre dell'Hype" },
+    imageAlt: {
+      en: "La Torre dell'Hype, pixel-art cover: Davide flipping upside down over neon platforms",
+      it: "La Torre dell'Hype, copertina in pixel art: Davide a testa in giù sopra piattaforme al neon",
+    },
+    widgetSoon: { en: "Games challenge · from 1 Dec", it: "Sfida videogiochi · dal 1 dic" },
+    widgetDay: { en: "Games challenge · day {n}/31", it: "Sfida videogiochi · giorno {n}/31" },
+    widgetDone: { en: "Games challenge · all 31 games", it: "Sfida videogiochi · tutti i 31 giochi" },
+    dismiss: { en: "Hide", it: "Nascondi" },
+  },
   channel: {
     label: { en: "Channel", it: "Canale" },
     title: {
