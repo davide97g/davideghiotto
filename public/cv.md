@@ -27,30 +27,25 @@ Daily drivers: Cursor, Claude Code, Codex, Cline.
 ### Frontend Team Leader — Bitrock
 Mar 2023 – present
 
-- Leads a team of 5 developers on a large enterprise booking system built from several independent React micro-frontends.
-- Built a full-stack vehicle fleet management app with Next.js and Supabase.
-- Built Sonarflow, an AI-powered framework that automatically fixes the issues SonarQube reports, to raise code quality.
-- [sonarflow.dev](https://www.sonarflow.dev/) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7430199892079390720/)
-- _React, Micro-frontends, TypeScript, Next.js, Supabase, AI agents_
+- Leads 5 developers on an enterprise booking system of independent React micro-frontends; also shipped a Next.js + Supabase fleet management app.
+- _React, Micro-frontends, TypeScript, Next.js, Supabase_
 
 ### Data Scientist — Infodati
 Apr 2022 – Feb 2023
 
-- Predicted customer scores and opportunity outcomes with Python and machine learning.
-- Integrated the Python models inside the Qlik ecosystem.
+- Machine learning models in Python for customer scores and opportunity outcomes, integrated into Qlik.
 - _Python, Machine Learning, Qlik_
 
 ### R&D Full-Stack Developer — Namirial
 Oct 2021 – Sept 2022
 
-- Built cross-platform applications with Vue 3, Electron and .NET 6.
-- Developed a digital signature application and a license manager, working in Agile Scrum.
+- Digital signature app and license manager, cross-platform with Vue 3, Electron and .NET 6, in Agile Scrum.
 - _Vue 3, Electron, .NET 6, Scrum_
 
-### Full-Stack Developer & Database Manager — Reply S.p.A — Cluster & Core Financial Services
+### Full-Stack Developer & Database Manager — Reply — Cluster & Core Financial Services
 Nov 2019 – Oct 2021
 
-- Angular on the frontend, Java in a microservice-oriented architecture on the backend, Oracle and MySQL underneath — for a large-scale financial services platform.
+- Large-scale financial services platform: Angular frontend, Java microservices, Oracle and MySQL.
 - _Angular, Java, Microservices, Oracle, MySQL_
 
 ## Side projects & community

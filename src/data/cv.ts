@@ -119,25 +119,10 @@ export const cv = {
       role: { en: "Frontend Team Leader", it: "Frontend Team Leader" },
       start: "2023-03",
       highlights: {
-        en: [
-          "Leads a team of 5 developers on a large enterprise booking system built from several independent React micro-frontends.",
-          "Built a full-stack vehicle fleet management app with Next.js and Supabase.",
-          "Built Sonarflow, an AI-powered framework that automatically fixes the issues SonarQube reports, to raise code quality.",
-        ],
-        it: [
-          "Guida un team di 5 sviluppatori su un sistema di booking enterprise composto da diverse applicazioni React a micro-frontend indipendenti.",
-          "Ha realizzato un'app full-stack per la gestione di flotte di veicoli con Next.js e Supabase.",
-          "Ha creato Sonarflow, un framework AI che risolve automaticamente gli issue segnalati da SonarQube, per alzare la qualità del codice.",
-        ],
+        en: ["Leads 5 developers on an enterprise booking system of independent React micro-frontends; also shipped a Next.js + Supabase fleet management app."],
+        it: ["Guida 5 sviluppatori su un sistema di booking enterprise a micro-frontend React; ha anche rilasciato un'app di gestione flotte in Next.js + Supabase."],
       },
-      tags: ["React", "Micro-frontends", "TypeScript", "Next.js", "Supabase", "AI agents"],
-      links: [
-        { label: "sonarflow.dev", url: "https://www.sonarflow.dev/" },
-        {
-          label: "LinkedIn post",
-          url: "https://www.linkedin.com/feed/update/urn:li:activity:7430199892079390720/",
-        },
-      ],
+      tags: ["React", "Micro-frontends", "TypeScript", "Next.js", "Supabase"],
     },
     {
       company: "Infodati",
@@ -145,14 +130,8 @@ export const cv = {
       start: "2022-04",
       end: "2023-02",
       highlights: {
-        en: [
-          "Predicted customer scores and opportunity outcomes with Python and machine learning.",
-          "Integrated the Python models inside the Qlik ecosystem.",
-        ],
-        it: [
-          "Previsione di customer score ed esiti delle opportunità con Python e machine learning.",
-          "Integrazione dei modelli Python nell'ecosistema Qlik.",
-        ],
+        en: ["Machine learning models in Python for customer scores and opportunity outcomes, integrated into Qlik."],
+        it: ["Modelli di machine learning in Python per customer score ed esiti delle opportunità, integrati in Qlik."],
       },
       tags: ["Python", "Machine Learning", "Qlik"],
     },
@@ -162,19 +141,13 @@ export const cv = {
       start: "2021-10",
       end: "2022-09",
       highlights: {
-        en: [
-          "Built cross-platform applications with Vue 3, Electron and .NET 6.",
-          "Developed a digital signature application and a license manager, working in Agile Scrum.",
-        ],
-        it: [
-          "Applicazioni cross-platform con Vue 3, Electron e .NET 6.",
-          "Sviluppo di un'applicazione di firma digitale e di un license manager, in Agile Scrum.",
-        ],
+        en: ["Digital signature app and license manager, cross-platform with Vue 3, Electron and .NET 6, in Agile Scrum."],
+        it: ["App di firma digitale e license manager, cross-platform con Vue 3, Electron e .NET 6, in Agile Scrum."],
       },
       tags: ["Vue 3", "Electron", ".NET 6", "Scrum"],
     },
     {
-      company: "Reply S.p.A — Cluster & Core Financial Services",
+      company: "Reply — Cluster & Core Financial Services",
       role: {
         en: "Full-Stack Developer & Database Manager",
         it: "Sviluppatore Full-Stack & Database Manager",
@@ -182,12 +155,8 @@ export const cv = {
       start: "2019-11",
       end: "2021-10",
       highlights: {
-        en: [
-          "Angular on the frontend, Java in a microservice-oriented architecture on the backend, Oracle and MySQL underneath — for a large-scale financial services platform.",
-        ],
-        it: [
-          "Angular sul frontend, Java in un'architettura a microservizi sul backend, Oracle e MySQL sotto — per una piattaforma di servizi finanziari su larga scala.",
-        ],
+        en: ["Large-scale financial services platform: Angular frontend, Java microservices, Oracle and MySQL."],
+        it: ["Piattaforma di servizi finanziari su larga scala: frontend Angular, microservizi Java, Oracle e MySQL."],
       },
       tags: ["Angular", "Java", "Microservices", "Oracle", "MySQL"],
     },

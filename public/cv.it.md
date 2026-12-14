@@ -27,30 +27,25 @@ Strumenti quotidiani: Cursor, Claude Code, Codex, Cline.
 ### Frontend Team Leader — Bitrock
 mar 2023 – oggi
 
-- Guida un team di 5 sviluppatori su un sistema di booking enterprise composto da diverse applicazioni React a micro-frontend indipendenti.
-- Ha realizzato un'app full-stack per la gestione di flotte di veicoli con Next.js e Supabase.
-- Ha creato Sonarflow, un framework AI che risolve automaticamente gli issue segnalati da SonarQube, per alzare la qualità del codice.
-- [sonarflow.dev](https://www.sonarflow.dev/) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7430199892079390720/)
-- _React, Micro-frontends, TypeScript, Next.js, Supabase, AI agents_
+- Guida 5 sviluppatori su un sistema di booking enterprise a micro-frontend React; ha anche rilasciato un'app di gestione flotte in Next.js + Supabase.
+- _React, Micro-frontends, TypeScript, Next.js, Supabase_
 
 ### Data Scientist — Infodati
 apr 2022 – feb 2023
 
-- Previsione di customer score ed esiti delle opportunità con Python e machine learning.
-- Integrazione dei modelli Python nell'ecosistema Qlik.
+- Modelli di machine learning in Python per customer score ed esiti delle opportunità, integrati in Qlik.
 - _Python, Machine Learning, Qlik_
 
 ### Sviluppatore Full-Stack R&D — Namirial
 ott 2021 – set 2022
 
-- Applicazioni cross-platform con Vue 3, Electron e .NET 6.
-- Sviluppo di un'applicazione di firma digitale e di un license manager, in Agile Scrum.
+- App di firma digitale e license manager, cross-platform con Vue 3, Electron e .NET 6, in Agile Scrum.
 - _Vue 3, Electron, .NET 6, Scrum_
 
-### Sviluppatore Full-Stack & Database Manager — Reply S.p.A — Cluster & Core Financial Services
+### Sviluppatore Full-Stack & Database Manager — Reply — Cluster & Core Financial Services
 nov 2019 – ott 2021
 
-- Angular sul frontend, Java in un'architettura a microservizi sul backend, Oracle e MySQL sotto — per una piattaforma di servizi finanziari su larga scala.
+- Piattaforma di servizi finanziari su larga scala: frontend Angular, microservizi Java, Oracle e MySQL.
 - _Angular, Java, Microservices, Oracle, MySQL_
 
 ## Progetti personali & community

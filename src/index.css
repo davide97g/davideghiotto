@@ -1706,6 +1706,14 @@
     break-inside: avoid;
   }
 
+  .cv-paper-entry:has(.cv-paper-past) {
+    margin-top: 2mm;
+  }
+
+  .cv-paper-past {
+    color: var(--ink-soft);
+  }
+
   .cv-paper-entry:first-of-type {
     margin-top: 0;
   }

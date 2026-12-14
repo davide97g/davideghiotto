@@ -77,12 +77,8 @@ export default function CvPaper({ lang }: { lang: LangId }) {
               </h3>
               <span className="cv-paper-period">{formatPeriod(job.start, job.end, lang)}</span>
             </div>
-            <ul>
-              {job.highlights[lang].map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
-            <p className="cv-paper-tags">{job.tags.join(" · ")}</p>
+            {/* One line of prose per role: the tags would repeat what it names. */}
+            <p className="cv-paper-past">{job.highlights[lang].join(" ")}</p>
           </div>
         ))}
       </section>

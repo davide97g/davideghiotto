@@ -275,7 +275,7 @@ export default function Cv() {
                         <Reveal
                           as="li"
                           key={job.company}
-                          className="relative pb-12 pl-8 last:pb-0 md:pl-10"
+                          className="relative pb-10 pl-8 last:pb-0 md:pl-10"
                           y={20}
                         >
                           <span
@@ -301,14 +301,9 @@ export default function Cv() {
                             {t(job.role)}
                           </h3>
                           <p className="mt-1 text-muted-foreground">{job.company}</p>
-                          <ul className="mt-5 flex max-w-3xl flex-col gap-2.5">
-                            {t(job.highlights).map((h) => (
-                              <li key={h} className="flex gap-3 leading-relaxed text-muted-foreground">
-                                <span className="mt-2.5 h-px w-3 shrink-0 bg-primary" aria-hidden />
-                                <span>{h}</span>
-                              </li>
-                            ))}
-                          </ul>
+                          <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+                            {t(job.highlights).join(" ")}
+                          </p>
                           {job.links && (
                             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
                               {job.links.map((l) => (
@@ -325,7 +320,7 @@ export default function Cv() {
                               ))}
                             </div>
                           )}
-                          <div className="mt-5 flex flex-wrap items-center gap-2">
+                          <div className="mt-4 flex flex-wrap items-center gap-2">
                             {job.tags.map((tag) => (
                               <HoloBadge key={tag} variant="outline" shape="tag" className="text-muted-foreground">
                                 {tag}
