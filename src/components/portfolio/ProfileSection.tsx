@@ -3,7 +3,8 @@ import SplitReveal from "@/components/motion/SplitReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import { bio, principles, summary, ui } from "@/data/content";
 import { trackEvent, trackOutbound } from "@/lib/analytics";
-import { Github, Linkedin, Mail, MapPin, Youtube } from "lucide-react";
+import { ArrowUpRight, FileText, Github, Linkedin, Mail, MapPin, Youtube } from "lucide-react";
+import { Link } from "react-router-dom";
 import { channel } from "@/data/youtube";
 import { DuckSectionMarker } from "@/components/ui/duck-section-marker";
 import { StickerCard } from "@/components/ui/sticker-card";
@@ -108,6 +109,17 @@ export default function ProfileSection() {
               <Youtube size={16} className="text-primary" />
               <span className="font-mono text-sm">{channel.handle}</span>
             </a>
+          </li>
+          <li className="contact-row">
+            <Link
+              to="/cv"
+              className="contact-link group flex items-center gap-4 p-5 hover:text-primary"
+              onClick={() => trackEvent("contact_click", { channel: "cv" })}
+            >
+              <FileText size={16} className="text-primary" />
+              <span className="font-mono text-sm">{t(ui.profile.cv)}</span>
+              <ArrowUpRight size={14} className="ml-auto text-muted-foreground transition-colors group-hover:text-primary" />
+            </Link>
           </li>
         </Reveal>
         </StickerCard>

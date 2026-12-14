@@ -47,7 +47,7 @@ export default function CookieBanner() {
           role="dialog"
           aria-labelledby="cookie-banner-title"
           aria-describedby="cookie-banner-desc"
-          className="fixed inset-x-0 bottom-0 z-[45] border-t border-border bg-background/95 backdrop-blur-xl"
+          className="fixed inset-x-0 bottom-0 z-[45] print:hidden border-t border-border bg-background/95 backdrop-blur-xl"
         >
           <div className="section-container flex flex-col gap-5 py-5 md:flex-row md:items-end md:justify-between md:gap-8 md:py-6">
             <div className="min-w-0 max-w-2xl">

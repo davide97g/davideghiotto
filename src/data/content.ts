@@ -138,6 +138,7 @@ export const socials: Social[] = [
 export const ui = {
   nav: {
     channel: { en: "Channel", it: "Canale" },
+    cv: { en: "CV — download", it: "CV — scarica" },
     work: { en: "Work", it: "Progetti" },
     prints: { en: "3D", it: "3D" },
     journal: { en: "Journal", it: "Diario" },
@@ -322,6 +323,7 @@ export const ui = {
     label: { en: "Profile", it: "Profilo" },
     title: { en: "The short version.", it: "La versione breve." },
     principles: { en: "How I work", it: "Come lavoro" },
+    cv: { en: "Full CV — read or download", it: "CV completo — leggi o scarica" },
   },
   footer: {
     built: {

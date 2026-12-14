@@ -64,6 +64,12 @@ const urls = [
     priority: "0.7",
   }),
   entry({
+    path: "/cv",
+    lastmod: "2026-12-14",
+    changefreq: "monthly",
+    priority: "0.9",
+  }),
+  entry({
     path: "/privacy",
     lastmod: "2026-07-31",
     changefreq: "yearly",
@@ -97,5 +103,5 @@ ${urls.join("\n")}
 
 writeFileSync(resolve(root, "public/sitemap.xml"), xml);
 console.log(
-  `sitemap: wrote ${urls.length} urls (1 landing + 1 ral + 1 privacy + 1 cookies + ${posts.length} notes)`
+  `sitemap: wrote ${urls.length} urls (1 landing + 1 ral + 1 cv + 1 privacy + 1 cookies + ${posts.length} notes)`
 );

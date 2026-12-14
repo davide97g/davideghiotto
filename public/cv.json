@@ -1,0 +1,238 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Davide Ghiotto",
+    "label": "Full-Stack Engineer & Frontend Lead",
+    "email": "dghiotto.careers@gmail.com",
+    "url": "https://davideghiotto.it",
+    "summary": "Full-Stack Engineer & Frontend Lead with 7+ years building scalable enterprise platforms. AI-native developer integrating LLM systems, agent architectures and AI-driven workflows into production environments. Experienced in micro-frontend architectures, high-availability backend systems and AI-augmented development workflows. Leads a team of 5 engineers delivering modular React applications for a large-scale booking system. Strong focus on performance, architecture clarity and developer experience. Passionate about building systems that scale technically and organizationally.",
+    "location": {
+      "countryCode": "IT"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "davide-ghiotto",
+        "url": "https://www.linkedin.com/in/davide-ghiotto/"
+      },
+      {
+        "network": "GitHub",
+        "username": "davide97g",
+        "url": "https://github.com/davide97g"
+      },
+      {
+        "network": "YouTube",
+        "url": "https://www.youtube.com/channel/UCp-6Cv5ksm2mY-xLJqvLVKw"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Bitrock",
+      "position": "Frontend Team Leader",
+      "startDate": "2023-03",
+      "highlights": [
+        "Leads a team of 5 developers on a large enterprise booking system built from several independent React micro-frontends.",
+        "Built a full-stack vehicle fleet management app with Next.js and Supabase.",
+        "Built Sonarflow, an AI-powered framework that automatically fixes the issues SonarQube reports, to raise code quality."
+      ],
+      "keywords": [
+        "React",
+        "Micro-frontends",
+        "TypeScript",
+        "Next.js",
+        "Supabase",
+        "AI agents"
+      ]
+    },
+    {
+      "name": "Infodati",
+      "position": "Data Scientist",
+      "startDate": "2022-04",
+      "endDate": "2023-02",
+      "highlights": [
+        "Predicted customer scores and opportunity outcomes with Python and machine learning.",
+        "Integrated the Python models inside the Qlik ecosystem."
+      ],
+      "keywords": [
+        "Python",
+        "Machine Learning",
+        "Qlik"
+      ]
+    },
+    {
+      "name": "Namirial",
+      "position": "R&D Full-Stack Developer",
+      "startDate": "2021-10",
+      "endDate": "2022-09",
+      "highlights": [
+        "Built cross-platform applications with Vue 3, Electron and .NET 6.",
+        "Developed a digital signature application and a license manager, working in Agile Scrum."
+      ],
+      "keywords": [
+        "Vue 3",
+        "Electron",
+        ".NET 6",
+        "Scrum"
+      ]
+    },
+    {
+      "name": "Reply S.p.A — Cluster & Core Financial Services",
+      "position": "Full-Stack Developer & Database Manager",
+      "startDate": "2019-11",
+      "endDate": "2021-10",
+      "highlights": [
+        "Angular on the frontend, Java in a microservice-oriented architecture on the backend, Oracle and MySQL underneath — for a large-scale financial services platform."
+      ],
+      "keywords": [
+        "Angular",
+        "Java",
+        "Microservices",
+        "Oracle",
+        "MySQL"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Sonarflow",
+      "description": "AI-enhanced code quality CLI. Extended an open-source SonarQube CLI with AI-assisted issue resolution.",
+      "highlights": [
+        "Automated issue fetching and analysis from SonarQube / SonarCloud",
+        "AI-driven fix suggestions, integrated into developer workflows",
+        "Distributed as an npm package for DevOps integration"
+      ],
+      "keywords": [
+        "Node.js",
+        "TypeScript",
+        "SonarQube",
+        "LLM"
+      ],
+      "startDate": "2025-10",
+      "url": "https://www.sonarflow.dev/"
+    },
+    {
+      "name": "Bitcompass",
+      "description": "Modular web architecture toolkit. A reusable toolkit for bootstrapping scalable web applications with a standardized architecture and developer tooling.",
+      "highlights": [
+        "Modular frontend structure with TypeScript and a modern build setup",
+        "Supabase integrated for auth and backend services",
+        "Built to speed up project setup and enforce code quality across teams"
+      ],
+      "keywords": [
+        "TypeScript",
+        "React",
+        "Supabase",
+        "MCP"
+      ],
+      "startDate": "2026-02",
+      "url": "https://github.com/davide97g/bitcompass"
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Padua",
+      "studyType": "Master's Degree in Data Science",
+      "startDate": "2019",
+      "endDate": "2021",
+      "score": "110/110 cum laude"
+    },
+    {
+      "institution": "University of Padua",
+      "studyType": "Bachelor's Degree in Computer Science",
+      "startDate": "2016",
+      "endDate": "2019",
+      "score": "110/110 cum laude"
+    },
+    {
+      "institution": "Liceo Scientifico Statale G.B. Quadri",
+      "studyType": "Scientific High School Diploma",
+      "startDate": "2011",
+      "endDate": "2016",
+      "score": "87/100"
+    }
+  ],
+  "skills": [
+    {
+      "name": "AI tooling",
+      "keywords": [
+        "Cursor",
+        "Claude Code",
+        "Codex",
+        "Cline"
+      ]
+    },
+    {
+      "name": "Frontend",
+      "keywords": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Angular",
+        "Vue 3",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "name": "Backend",
+      "keywords": [
+        "Node.js",
+        "Java (Spring)",
+        ".NET",
+        "Python",
+        "REST APIs"
+      ]
+    },
+    {
+      "name": "Data",
+      "keywords": [
+        "PostgreSQL",
+        "MongoDB",
+        "Oracle",
+        "MySQL",
+        "Neon",
+        "Drizzle",
+        "Prisma"
+      ]
+    },
+    {
+      "name": "Cloud & DevOps",
+      "keywords": [
+        "Supabase",
+        "Firebase",
+        "AWS (basic)",
+        "GitHub Actions",
+        "Jenkins",
+        "Git"
+      ]
+    },
+    {
+      "name": "AI & ML",
+      "keywords": [
+        "LLM integrations",
+        "Agents",
+        "MCP",
+        "TensorFlow",
+        "Scikit-learn",
+        "Pandas",
+        "R"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Italian",
+      "fluency": "Native"
+    },
+    {
+      "language": "English",
+      "fluency": "Professional — B2 speaking, C1 written & comprehension (Cambridge First)"
+    }
+  ],
+  "meta": {
+    "canonical": "https://davideghiotto.it/cv.json",
+    "lastModified": "2026-12"
+  }
+}

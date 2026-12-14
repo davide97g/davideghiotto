@@ -26,6 +26,10 @@ describe("sitemap", () => {
     expect(sitemap).toContain(`<loc>${SITE}/ral</loc>`);
   });
 
+  it("lists the CV page", () => {
+    expect(sitemap).toContain(`<loc>${SITE}/cv</loc>`);
+  });
+
   it("lists the privacy and cookie policy pages", () => {
     expect(sitemap).toContain(`<loc>${SITE}/privacy</loc>`);
     expect(sitemap).toContain(`<loc>${SITE}/cookies</loc>`);
@@ -38,8 +42,8 @@ describe("sitemap", () => {
     }
   });
 
-  it("has one url entry per post plus landing, RAL, privacy and cookies", () => {
-    expect(sitemap.split("<url>").length - 1).toBe(journalPosts.length + 4);
+  it("has one url entry per post plus landing, RAL, CV, privacy and cookies", () => {
+    expect(sitemap.split("<url>").length - 1).toBe(journalPosts.length + 5);
   });
 
 

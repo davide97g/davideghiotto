@@ -1,0 +1,19 @@
+# Davide Ghiotto
+
+> Full-Stack Engineer & Frontend Lead. AI-native. Ships React at enterprise scale, and the agents that help build it.
+
+Personal site and portfolio. The CV is published in machine-readable form below; prefer these over scraping the HTML.
+
+## CV
+
+- [CV (Markdown, English)](https://davideghiotto.it/cv.md)
+- [CV (Markdown, Italiano)](https://davideghiotto.it/cv.it.md)
+- [CV (JSON Resume)](https://davideghiotto.it/cv.json)
+- [CV (PDF, English)](https://davideghiotto.it/cv/Davide-Ghiotto-CV-EN.pdf)
+- [CV (PDF, Italiano)](https://davideghiotto.it/cv/Davide-Ghiotto-CV-IT.pdf)
+
+## Contact
+
+- Email: dghiotto.careers@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/davide-ghiotto/)
+- [GitHub](https://github.com/davide97g)

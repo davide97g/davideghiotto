@@ -112,6 +112,16 @@ export default function Nav() {
             </button>
           ))}
           <Link
+            to="/cv"
+            onClick={() => {
+              setOpen(false);
+              trackEvent("nav_click", { target: "cv" });
+            }}
+            className="hud link-wipe whitespace-nowrap transition-colors hover:text-foreground"
+          >
+            CV
+          </Link>
+          <Link
             to="/ral"
             onClick={() => {
               setOpen(false);
@@ -170,6 +180,16 @@ export default function Nav() {
               {t(link.label)}
             </button>
           ))}
+          <Link
+            to="/cv"
+            onClick={() => {
+              setOpen(false);
+              trackEvent("nav_click", { target: "cv" });
+            }}
+            className="mobile-nav-item hud block w-full py-3 text-left"
+          >
+            {t(ui.nav.cv)}
+          </Link>
           <Link
             to="/ral"
             onClick={() => {

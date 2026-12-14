@@ -17,6 +17,7 @@ import NotFound from "./pages/NotFound";
  */
 const JournalPost = lazy(() => import("./pages/JournalPost"));
 const RalPage = lazy(() => import("./pages/Ral"));
+const CvPage = lazy(() => import("./pages/Cv"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Cookies = lazy(() => import("./pages/Cookies"));
 
@@ -39,6 +40,7 @@ const App = () => (
                     <Route path="/" element={<Index />} />
                     <Route path="/journal/:slug" element={<JournalPost />} />
                     <Route path="/ral" element={<RalPage />} />
+                    <Route path="/cv" element={<CvPage />} />
                     <Route path="/privacy" element={<Privacy />} />
                     <Route path="/cookies" element={<Cookies />} />
                     <Route path="*" element={<NotFound />} />
