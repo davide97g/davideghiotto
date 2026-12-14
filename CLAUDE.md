@@ -21,7 +21,7 @@ arrives as an optional dependency and the build works without it.
 - `bun run fetch:youtube` — regenerates the `videos` array in `src/data/youtube.ts` from the channel RSS feed.
 - `bun run fetch:prints` — regenerates `src/data/prints.snapshot.json`, the static fallback of the 3D section (set `GITHUB_TOKEN` to lift the 60/hour limit).
 - `bun run sitemap` — regenerates `public/sitemap.xml` from `src/data/journal.ts` (`scripts/generate-sitemap.mjs`). `build` and `build:dev` run it first, so the committed file only goes stale if a note is added without building; `src/data/sitemap.test.ts` catches that.
-- `bun run cv:files` — regenerates `public/cv.md`, `cv.it.md`, `cv.json` and `llms.txt` from `src/data/cv.ts` (also run by `build`).
+- `bun run cv:files` — regenerates `public/cv.md`, `cv.it.md`, `cv.json`, `llms.txt` and `me.txt` (the full LLM brief) from the site data (also run by `build`).
 - `bun run cv:pdf` — rebuilds and prints `/cv` to `public/cv/Davide-Ghiotto-CV-{EN,IT}.pdf` with headless Chrome.
 - `bun run preview` — preview the production build.
 
@@ -398,6 +398,12 @@ Two systems carry the rest: **the scroll choreography** and **the bilingual copy
   the macOS default). **Re-run it after editing `cv.ts`** — the PDFs are committed, and only the
   text copies regenerate on build. Keep the paper to two A4 pages, one column of real text, so
   ATS parsers read it straight.
+- **`/me.txt` is the LLM brief** the "Ask an AI" prompt links to (and `llms.txt` lists first):
+  links, the CV, every project in `content.ts` except the ones dropped from the CV (`HIDDEN` in
+  `src/lib/meText.ts`), the latest videos and every journal note in full, English. Built by
+  `scripts/generate-me.ts` under **vite-node** — it needs `@/` and the journal `import.meta.glob`,
+  which plain Node cannot resolve. `cv:files` runs both generators; `src/lib/meText.test.ts`
+  fails when the committed file drifts.
 - Years of experience are counted from `careerStart` to `updated`, not to today, so the generated
   files stay deterministic: bump `updated` when revising. `src/data/cv.test.ts` fails if the
   committed copies drift from the data, if a language is missing, or if a PDF is absent.

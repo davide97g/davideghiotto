@@ -59,6 +59,8 @@ export interface CvSkillGroup {
 }
 
 export const SITE = "https://davideghiotto.it";
+/** The full LLM brief: links, projects, videos, writing. Built by `scripts/generate-me.ts`. */
+export const ME_URL = `${SITE}/me.txt`;
 
 /** Types a list against its interface without narrowing each entry to its literal. */
 const list = <T,>(items: T[]) => items;
@@ -403,8 +405,8 @@ export const cvUi = {
     human: { en: "Human", it: "Umano" },
     agent: { en: "Agent", it: "Agente" },
     hint: {
-      en: "The same CV, as the text an LLM reads best. Also served at /cv.md and /cv.json.",
-      it: "Lo stesso CV, nel testo che un LLM legge meglio. Disponibile anche su /cv.md e /cv.json.",
+      en: "The same CV, as the text an LLM reads best. Also served at /cv.md and /cv.json — and /me.txt has everything else: projects, videos, writing.",
+      it: "Lo stesso CV, nel testo che un LLM legge meglio. Disponibile anche su /cv.md e /cv.json — e /me.txt ha tutto il resto: progetti, video, scritti.",
     },
     copy: { en: "Copy", it: "Copia" },
     copied: { en: "Copied", it: "Copiato" },
@@ -433,8 +435,8 @@ export const cvUi = {
       it: "Stai assumendo? Fammi leggere prima dal tuo modello.",
     },
     lead: {
-      en: "Paste the job description. Your assistant gets this whole CV plus the role, and answers whether I fit — strengths, gaps, and what to ask me.",
-      it: "Incolla la job description. Il tuo assistente riceve tutto il CV più il ruolo, e risponde se sono la persona giusta — punti di forza, lacune e cosa chiedermi.",
+      en: "Paste the job description. Your assistant gets this whole CV, the role, and a link to one file with every project, video, post and opinion of mine — then answers whether I fit: strengths, gaps, and what to ask me.",
+      it: "Incolla la job description. Il tuo assistente riceve tutto il CV, il ruolo e il link a un file con ogni mio progetto, video, post e opinione — poi risponde se sono la persona giusta: punti di forza, lacune e cosa chiedermi.",
     },
     field: { en: "Job description (optional)", it: "Job description (facoltativa)" },
     placeholder: {
@@ -448,6 +450,7 @@ export const cvUi = {
     claude: { en: "Ask Claude", it: "Chiedi a Claude" },
     chatgpt: { en: "Ask ChatGPT", it: "Chiedi a ChatGPT" },
     copy: { en: "Copy prompt", it: "Copia prompt" },
+    brief: { en: "What your model reads", it: "Cosa legge il tuo modello" },
   },
   contact: { en: "Get in touch", it: "Contattami" },
   llmCopy: { en: "LLM-ready copy", it: "versione per LLM" },
@@ -605,13 +608,15 @@ export function cvPrompt(lang: LangId, job: string): string {
   const role = job.trim().slice(0, JOB_LIMIT);
   const cvText = cvMarkdown(lang);
   if (lang === "it") {
+    const more = `Se puoi navigare, leggi anche ${ME_URL}: contiene tutti i suoi link (YouTube, social, GitHub), i progetti, i video recenti e i suoi scritti per intero, cioè le sue opinioni. Usalo come contesto e cita da lì quando serve.`;
     return role
-      ? `Sto valutando un candidato per un ruolo. Qui sotto trovi il CV di Davide Ghiotto e la job description. Dimmi quanto è adatto al ruolo: punti di forza con riferimenti al CV, eventuali lacune, e tre domande da fargli al colloquio.\n\n<cv>\n${cvText}\n</cv>\n\n<job>\n${role}\n</job>`
-      : `Qui sotto trovi il CV di Davide Ghiotto. Riassumi il suo profilo in 5 punti e suggerisci i ruoli per cui è più adatto, con motivazioni.\n\n<cv>\n${cvText}\n</cv>`;
+      ? `Sto valutando un candidato per un ruolo. Qui sotto trovi il CV di Davide Ghiotto e la job description. Dimmi quanto è adatto al ruolo: punti di forza con riferimenti concreti, eventuali lacune, e tre domande da fargli al colloquio.\n\n${more}\n\n<cv>\n${cvText}\n</cv>\n\n<job>\n${role}\n</job>`
+      : `Qui sotto trovi il CV di Davide Ghiotto. Riassumi il suo profilo in 5 punti e suggerisci i ruoli per cui è più adatto, con motivazioni.\n\n${more}\n\n<cv>\n${cvText}\n</cv>`;
   }
+  const more = `If you can browse, also read ${ME_URL}: it has all his links (YouTube, socials, GitHub), his projects, recent videos and his writing in full — that is, his opinions. Use it as context and quote from it where it helps.`;
   return role
-    ? `I'm evaluating a candidate for a role. Below are Davide Ghiotto's CV and the job description. Tell me how well he fits: strengths with references to the CV, any gaps, and three questions worth asking him in an interview.\n\n<cv>\n${cvText}\n</cv>\n\n<job>\n${role}\n</job>`
-    : `Below is Davide Ghiotto's CV. Summarize his profile in 5 bullets and suggest the roles he fits best, with reasons.\n\n<cv>\n${cvText}\n</cv>`;
+    ? `I'm evaluating a candidate for a role. Below are Davide Ghiotto's CV and the job description. Tell me how well he fits: strengths with concrete references, any gaps, and three questions worth asking him in an interview.\n\n${more}\n\n<cv>\n${cvText}\n</cv>\n\n<job>\n${role}\n</job>`
+    : `Below is Davide Ghiotto's CV. Summarize his profile in 5 bullets and suggest the roles he fits best, with reasons.\n\n${more}\n\n<cv>\n${cvText}\n</cv>`;
 }
 
 /** `/llms.txt` — the index an agent reads first. */
@@ -622,6 +627,10 @@ export function llmsTxt(): string {
     `> ${cv.role.en}. ${cv.tagline.en}`,
     "",
     "Personal site and portfolio. The CV is published in machine-readable form below; prefer these over scraping the HTML.",
+    "",
+    "## Start here",
+    "",
+    `- [Everything about me, for LLMs](${ME_URL}): links, CV, every project, recent videos, and all my writing in full`,
     "",
     "## CV",
     "",

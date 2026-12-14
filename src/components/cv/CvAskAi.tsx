@@ -1,5 +1,5 @@
 import { useLanguage } from "@/context/LanguageContext";
-import { cvPrompt, cvUi } from "@/data/cv";
+import { cvPrompt, cvUi, ME_URL } from "@/data/cv";
 import { trackEvent } from "@/lib/analytics";
 import { ArrowUpRight, Check, Copy, Sparkles } from "lucide-react";
 import { useState } from "react";
@@ -49,6 +49,18 @@ export default function CvAskAi() {
           <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
             {t(cvUi.ask.lead)}
           </p>
+          <div className="mt-7 flex flex-col gap-2">
+            <span className="hud">{t(cvUi.ask.brief)}</span>
+            <a
+              href="/me.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("cv_brief_open")}
+              className="link-wipe inline-flex items-center gap-2 self-start font-mono text-sm text-primary"
+            >
+              {ME_URL.replace(/^https:\/\//, "")} <ArrowUpRight size={14} />
+            </a>
+          </div>
         </div>
 
         <div className="flex flex-col gap-5">

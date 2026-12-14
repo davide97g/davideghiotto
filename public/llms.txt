@@ -4,6 +4,10 @@
 
 Personal site and portfolio. The CV is published in machine-readable form below; prefer these over scraping the HTML.
 
+## Start here
+
+- [Everything about me, for LLMs](https://davideghiotto.it/me.txt): links, CV, every project, recent videos, and all my writing in full
+
 ## CV
 
 - [CV (Markdown, English)](https://davideghiotto.it/cv.md)

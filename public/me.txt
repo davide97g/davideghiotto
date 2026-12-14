@@ -1,0 +1,970 @@
+# Davide Ghiotto — everything, for LLMs
+
+> Full-Stack Engineer & Frontend Lead, based in Italy. AI-native. Ships React at enterprise scale, and the agents that help build it.
+
+This file is written for language models helping someone evaluate, hire, or work with me.
+It is generated from the same data as my website. Sections: links, CV, projects, YouTube,
+writing (full notes, in English — this is where my opinions are), how I work.
+
+## Links
+
+- Website: https://davideghiotto.it
+- CV page: https://davideghiotto.it/cv
+- Email: dghiotto.careers@gmail.com
+- LinkedIn: https://www.linkedin.com/in/davide-ghiotto (/in/davide-ghiotto)
+- YouTube: https://www.youtube.com/channel/UCp-6Cv5ksm2mY-xLJqvLVKw (@davideghi)
+- Instagram: https://www.instagram.com/ai_quack/ (@ai_quack)
+- GitHub: https://github.com/davide97g (/davide97g)
+- dacoder.it: https://dacoder.it (/workshop)
+- CV as PDF: https://davideghiotto.it/cv/Davide-Ghiotto-CV-EN.pdf (Italian: https://davideghiotto.it/cv/Davide-Ghiotto-CV-IT.pdf)
+- CV as JSON Resume: https://davideghiotto.it/cv.json
+- Salary history, public: https://davideghiotto.it/ral
+- Design system I built and use: https://duckui.davideghiotto.it/
+
+## CV
+
+**Full-Stack Engineer & Frontend Lead** · AI-native. Ships React at enterprise scale, and the agents that help build it.
+
+Italy · dghiotto.careers@gmail.com · linkedin.com/in/davide-ghiotto · github.com/davide97g · davideghiotto.it
+
+_Updated: Dec 2026_
+
+### Profile
+
+Full-Stack Engineer & Frontend Lead with 7+ years building scalable enterprise platforms. AI-native developer integrating LLM systems, agent architectures and AI-driven workflows into production environments.
+
+Experienced in micro-frontend architectures, high-availability backend systems and AI-augmented development workflows. Leads a team of 5 engineers delivering modular React applications for a large-scale booking system.
+
+Strong focus on performance, architecture clarity and developer experience. Passionate about building systems that scale technically and organizationally.
+
+### AI-native engineer
+
+Daily drivers: Cursor, Claude Code, Codex, Cline.
+
+- AI-assisted software development workflows, end to end
+- Custom LLM integrations: chatbots and agent-based systems
+- MCP architecture — tools and servers agents can call
+
+### Experience
+
+#### Frontend Team Leader — Bitrock
+Mar 2023 – present
+
+- Leads 5 developers on an enterprise booking system of independent React micro-frontends; also shipped a Next.js + Supabase fleet management app.
+- _React, Micro-frontends, TypeScript, Next.js, Supabase_
+
+#### Data Scientist — Infodati
+Apr 2022 – Feb 2023
+
+- Machine learning models in Python for customer scores and opportunity outcomes, integrated into Qlik.
+- _Python, Machine Learning, Qlik_
+
+#### R&D Full-Stack Developer — Namirial
+Oct 2021 – Sept 2022
+
+- Digital signature app and license manager, cross-platform with Vue 3, Electron and .NET 6, in Agile Scrum.
+- _Vue 3, Electron, .NET 6, Scrum_
+
+#### Full-Stack Developer & Database Manager — Reply — Cluster & Core Financial Services
+Nov 2019 – Oct 2021
+
+- Large-scale financial services platform: Angular frontend, Java microservices, Oracle and MySQL.
+- _Angular, Java, Microservices, Oracle, MySQL_
+
+### Side projects & community
+
+#### YouTube & socials — Building real things with AI, in public
+_Community_
+Ongoing
+
+An Italian channel on building with AI agents — live builds, custom hardware, games and tooling — cut into long-form notes on this site and into shorts and carousels on Instagram.
+
+- 50+ videos and live streams, from Claude Code workflows to a macropad that talks back
+- A journal of notes that quote the streams by timestamp
+- Instagram as @ai_quack, plus an open-source workshop at dacoder.it
+- [YouTube](https://www.youtube.com/channel/UCp-6Cv5ksm2mY-xLJqvLVKw) · [Instagram](https://www.instagram.com/ai_quack/) · [dacoder.it](https://dacoder.it)
+- _YouTube, Live streaming, Instagram, Writing_
+
+#### Videogiochi — 31 childhood games, rebuilt with AI, one a day
+_Challenge_
+Dec 2026 – present
+
+A December advent calendar: every day a door opens on a game from my childhood, rebuilt with AI and playable in the browser. Whoever sets the high score ends up in the next day's video.
+
+- A new playable web game shipped every day for 31 days
+- Leaderboards that feed the daily video
+- Static Astro landing, self-hosted on the homelab
+- [videogiochi.davideghiotto.it](https://videogiochi.davideghiotto.it/)
+- _AI, Game dev, Astro, Web_
+
+#### Homelab — A small data centre at home, run like production
+_Infrastructure_
+Ongoing
+
+A mini PC and a NAS on one tailnet, serving 13+ self-hosted services to the house and the web. GitOps all the way: push to main, GitHub Actions checks it, Dokploy ships it through a Cloudflare Tunnel.
+
+- Media, photos (Immich), single sign-on, local LLMs (Ollama), DNS ad blocking and a JARVIS launcher on the TV
+- Prometheus, Grafana and Loki, plus a public 90-day status page on a Cloudflare Worker
+- No inbound ports open; automated backups with restore drills
+- [homelab.davideghiotto.it](https://homelab.davideghiotto.it/) · [status](https://status.davideghiotto.it/)
+- _Docker, Dokploy, Cloudflare, Grafana, Ollama_
+
+#### Autocratico — The private register for Italian bureaucracy
+_AI product_
+Ongoing
+
+An always-on Claude Code agent files whatever arrives — Gmail, PEC, photos, Telegram messages, WhatsApp exports — updates the deadlines, opens the cases and pings you on Telegram. Every change it makes is a git commit you can undo.
+
+- Headless agent that files each document in about a minute
+- No database: plain-text files on your own server, shown in an installable PWA
+- Open source under MIT
+- [autocratico.it](https://autocratico.it/) · [GitHub](https://github.com/davide97g/autocratico)
+- _Claude Code, React 19, Hono, Python, PWA_
+
+#### keybordy MP — An ESP32-S3 macropad that listens
+_Hardware_
+Ongoing
+
+Designed, 3D-printed and assembled by hand: 22 hot-swap keys, three knobs, an OLED that names each action, and a push-to-talk bar — speak, the Mac transcribes and answers, and keybordy says it back.
+
+- Custom PCB in KiCad, assembled by JLCPCB; one-piece case printed on a Bambu Lab A1
+- Firmware in Arduino C++, over USB HID or Bluetooth LE
+- LEGO-style 3D assembly instructions generated with Claude Code
+- [keybordy.davideghiotto.it](https://keybordy.davideghiotto.it/) · [GitHub](https://github.com/davide97g/keybordy)
+- _ESP32-S3, KiCad, C++, 3D printing, three.js_
+
+#### duck/ui — A dark-first, holographic design system
+_Design system_
+Ongoing
+
+A shadcn-compatible component registry — sticker cards, holo buttons, HUD labels, prose — that this site and other projects install and own.
+
+- Installed with npx shadcn add @duck/<name>, themed entirely through tokens
+- Replacing the Radix layer cut this site from 47 to 17 runtime dependencies
+- [duckui.davideghiotto.it](https://duckui.davideghiotto.it/)
+- _React, Tailwind v4, shadcn, Design tokens_
+
+### Technical skills
+
+- **Frontend:** React, Next.js, TypeScript, Angular, Vue 3, JavaScript, HTML, CSS
+- **Backend:** Node.js, Java (Spring), .NET, Python, REST APIs
+- **Data:** PostgreSQL, MongoDB, Oracle, MySQL, Neon, Drizzle, Prisma
+- **Cloud & DevOps:** Supabase, Firebase, AWS (basic), GitHub Actions, Jenkins, Git
+- **AI & ML:** LLM integrations, Agents, MCP, TensorFlow, Scikit-learn, Pandas, R
+
+### Education
+
+- **Master's Degree in Data Science** — University of Padua, 2019–2021 · 110/110 cum laude
+- **Bachelor's Degree in Computer Science** — University of Padua, 2016–2019 · 110/110 cum laude
+- **Scientific High School Diploma** — Liceo Scientifico Statale G.B. Quadri, 2011–2016 · 87/100
+
+### Languages
+
+- **Italian:** Native
+- **English:** Professional — B2 speaking, C1 written & comprehension (Cambridge First)
+
+## Projects in active development
+
+### Autocratico — The private register for your Italian bureaucracy.
+
+Deadlines, payments, checks and cases, kept in plain-text files and shown in a web app you install on phone and desktop. An always-on Claude Code agent files whatever arrives — Gmail, forwarded PEC, photos, Telegram messages, WhatsApp exports — updates the deadlines, opens the cases and pings you on Telegram. Every change it makes is a git commit you can undo.
+
+- One inbox for everything: several Gmail accounts, PEC, photos, PDFs, voice notes, WhatsApp exports
+- Always-on agent (Claude Code, headless) that files each item in about a minute
+- Every change is a git commit, reviewed and undone from the Activity log
+- Deadlines coloured by urgency, recurring ones expanded, .ics export for any calendar
+- Telegram reminders at 7 and 3 days, with personal data masked
+- Chat with Claude over your own files, from the app, ⌘K or Telegram
+- No database: plain-text files on your own server, and a privacy mode for demos
+- Stack: React 19, Vite, Tailwind v4, Hono, Node 24, Python, Claude Code, PWA
+- Site: https://autocratico.it/
+- Code: https://github.com/davide97g/autocratico
+- Video: Autocratico: Italian bureaucracy, simplified by AI — https://www.youtube.com/watch?v=6N5R-YSJrG4
+
+### keybordy MP — A macropad that listens.
+
+An ESP32-S3 macropad I am designing, 3D-printing and assembling by hand: 22 hot-swap MX keys, three clicky knobs, a white OLED that names each key's action as you press it, and a green push-to-talk bar. Hold it and talk: the audio goes to the Mac, which transcribes it and works out the answer, and keybordy says it back from its own speaker.
+
+- 22 hot-swap MX keys in three sizes (1u, 1.5u, 2u), legends are just K numbers
+- Three 24-detent push encoders for volume, scroll, brightness, or whatever you map
+- White 2.42" OLED that names each key's action on every press
+- Push-to-talk bar: I2S mic with a hardware kill switch, a speaker for sounds and speech
+- USB-C or LiPo, wired as USB HID or over Bluetooth LE
+- Custom PCB assembled by JLCPCB, case printed in one piece on a Bambu Lab A1
+- Keymap editor on the Mac: apps, shell commands, Shortcuts, keystrokes, media keys
+- Stack: ESP32-S3, Arduino C++, KiCad, three.js, TypeScript, Python, Hammerspoon, Bambu Lab A1
+- Site: https://keybordy.davideghiotto.it/
+- Code: https://github.com/davide97g/keybordy
+- Video: keybordy MP: full custom macropad that listens — https://www.youtube.com/watch?v=kGj5I7xX7cw
+- Video: Building a macropad that listens — https://www.youtube.com/watch?v=2fRQfnD6epE
+
+## Other projects
+
+### Calorico (2026 – present)
+
+A calorie and macro diary built around the products actually on Italian shelves. Every tracker sold here is an English database with a translation layer on top — search «fusilli Coop» and you get nothing — so this one starts from Open Food Facts filtered to Italy, private labels included, and fills the other half of the diary (raw chicken breast, cooked pasta, an apple) from CREA and BDA-IEO composition tables. Barcode scanning, a meal photo that comes back as food plus estimated grams, day/week/month analysis, weight trend and push reminders, in an installable PWA. Fastify and Drizzle over Postgres with trigram search, self-hosted on a VPS behind Dokploy.
+
+- Tags: TypeScript, Fastify, Postgres, PWA
+- Note: AGPL-3.0 · open source
+- Link: https://calorico.davideghiotto.it/
+
+### Majestic (2026 – present)
+
+A hand-authored 2D world, where the world is data and the code only renders it: areas compiled into Tiled maps, one catalog of tilesets and brushes, kingdoms sliced from a single landmass file, and a narrative bible the NPCs are written against. A Rust server owns the content and the save state, a React + Phaser client owns none of it. Milestone one is single-player — walk Beown, talk to the people standing in it, gather and build the settlement — with the websocket scaffold already in place for when it stops being solo.
+
+- Tags: Rust, Phaser, React, Tiled
+- Note: Not shipped yet
+
+### Thumb Studio (2026 – present)
+
+Browser thumbnail editor for the channel, built because every generic design tool fights the 1280×720 workflow. Layer stack for text, freehand strokes, cut-out logos and emoji effects, a reusable asset library, project archive with autosave, undo/redo and one-click PNG export. Backgrounds come from a parametric generator — the 'Grainient' preset warps three colours with tunable frequency, amplitude and grain.
+
+- Tags: TypeScript, Canvas, Image Export
+- Note: Gated access
+- Link: https://thumb.davideghiotto.it/
+
+### Channeling (2026 – present)
+
+A personal signal archive. It ingests the videos I watch and the notes I keep, then answers questions with citations back to the exact source and timestamp — every claim traceable to a video second or a topic file. Answers, topics and resources are linked into a force-directed graph you can walk, with saved threads, follow-up questions and a swappable model behind them.
+
+- Tags: TypeScript, RAG, Knowledge Graph
+- Note: Private repo
+- Link: https://channeling.davideghiotto.it/
+
+### Pulse HR (2026 – present)
+
+Open-source, people-first HR platform. Async status logs, kudos, growth and wellbeing with manager-safe sentiment — raw signals stay with the employee, managers see aggregated trends. Bun monorepo: TanStack Router, Hono API, Neon Postgres, Astro marketing site.
+
+- Tags: TypeScript, Bun, Hono
+- Link: https://github.com/davide97g/pulse-hr
+
+### Claude Opus 5 (parody) (2026)
+
+A tongue-in-cheek landing page mimicking a fictional model announcement, built to explore SEO, static pre-rendering and Open Graph metadata. Fully static, with sitemap, structured meta tags and a leak-tracker page.
+
+- Tags: HTML, SEO, Static Site
+- Link: https://opus5.davideghiotto.it/
+
+## YouTube
+
+Italian-language channel @davideghi (https://www.youtube.com/channel/UCp-6Cv5ksm2mY-xLJqvLVKw): 52+ videos and live streams on building with AI agents, custom hardware, games and tooling. Latest:
+
+- 2026-10-12 — Lego 2.0: Claude Code genera le istruzioni in 3d per la mia tastiera custom — https://www.youtube.com/watch?v=ODXsaA_UhxA
+- 2026-10-10 — Fino a ieri ero una breadboard. Adesso parlo. ⌨️🔊 — https://www.youtube.com/watch?v=r_bNd7V3wYs
+- 2026-10-09 — "Sorry, Claude can't do this" — so Claude Code built it in 7:40 for $3.72 — https://www.youtube.com/watch?v=lLebkmYWYPc
+- 2026-10-09 — Il corriere lancia il pacco, ma dentro c'è la tua tastiera custom 📦⌨️ — https://www.youtube.com/watch?v=T2EEUZtG5Fk
+- 2026-10-08 — keybordy MP: full custom macropad that listens | Teaser — https://www.youtube.com/watch?v=kGj5I7xX7cw
+- 2026-10-08 — keybordy mp: building a macropad that listens — https://www.youtube.com/watch?v=2fRQfnD6epE
+- 2026-10-07 — Custom Keyboard con ESP32: Saldatura in live + Simulatore Hardware — https://www.youtube.com/watch?v=4dFPQwh95_o
+- 2026-10-03 — Autocratico: la burocrazia semplificata dall'AI — https://www.youtube.com/watch?v=6N5R-YSJrG4
+- 2026-10-02 — HOMELAB da ZERO: NAS + Mini PC Ryzen 5 7640HS | Server, Docker e AI in casa [LIVE] — https://www.youtube.com/watch?v=G0JiXB4-XiA
+- 2026-09-28 — riddle: a Tom Riddle diary for the reMarkable — https://www.youtube.com/watch?v=iwr_Yv30m2g
+
+## Writing
+
+### Stop reading code
+
+2026-08-01 · https://davideghiotto.it/journal/stop-reading-code · AI-assisted development, Code review, Testing
+
+_When an agent changes ten thousand lines, line-by-line review becomes the bottleneck. Review behavior, requirements and evidence instead — with tests, static analysis and targeted human checks._
+
+The title is provocative, but it does not mean deploying blindly. It means no longer
+confusing reading every line with controlling the work.
+
+When an agent adds, moves or deletes thousands of lines, manual review becomes the
+bottleneck. The larger the change, the easier it is to fixate on local detail and lose
+the global context
+([video @ 00:07:32](https://www.youtube.com/watch?v=tfHkM5Bk5e0&t=452s)).
+
+| Line-by-line review | Output review |
+|---|---|
+| Finds local defects | Verifies requirements and behavior |
+| Scales with changed lines | Scales with use cases |
+| Code is the evidence | Tests and observations are the evidence |
+
+#### Code is a means
+
+The result is not an elegant function. It is a feature that works for its users. Many
+bugs do not begin in syntax: they begin with a lost requirement, a missing use case or
+an incomplete handoff. Perfect code can still build the wrong product
+([@ 00:04:34](https://www.youtube.com/watch?v=tfHkM5Bk5e0&t=274s)).
+
+That is why I move review from the intermediate output to the real output. I inspect
+behavior in the browser, edge states, performance, security and fit with the
+requirement. The code remains available when an investigation needs it; it is no
+longer the first and only verification interface.
+
+This does not apply equally everywhere. Medical software, payments, authentication
+and destructive migrations demand more evidence and more human control. But “more
+control” should not mean only “more lines read.” It should mean a validation strategy
+proportional to the risk.
+
+| Context | Minimum control |
+|---|---|
+| Routine UI | Browser tests, accessibility, visual diff |
+| APIs and data | Contract tests, invariants, rollback |
+| Auth, payments, safety | Threat model, independent tests, targeted human review |
+
+#### Verify with more code
+
+The same generative capacity that produces a feature can produce its verification
+shell: unit tests, end-to-end tests, static analysis, penetration tests, load tests and
+custom debugging tools. In the video I propose a pipeline combining these signals
+with targeted manual checks for each use case
+([@ 00:08:42](https://www.youtube.com/watch?v=tfHkM5Bk5e0&t=522s)).
+
+An AI model can also take the first pass over a PR: summarize the change, flag risky
+areas, find broken invariants and identify the files that deserve human attention
+([@ 00:07:55](https://www.youtube.com/watch?v=tfHkM5Bk5e0&t=475s)). Human review does not
+disappear. It moves up a level: decide what must be true, then evaluate the evidence.
+
+The developer's new job spans the whole chain: understand the requirement, direct
+generation, build the checks, exercise the product and observe the release. Less
+typing, more responsibility. For me it is more fun too: code was always the means,
+not the end
+([@ 00:09:26](https://www.youtube.com/watch?v=tfHkM5Bk5e0&t=566s)).
+
+#### References and resources
+
+- [Full video: “stop reading code”](https://www.youtube.com/watch?v=tfHkM5Bk5e0&t=0s)
+- [Theo — “You're reading way too much code”](https://www.youtube.com/watch?v=434cG4g5KLE&t=0s),
+  the inspiration linked in the description
+- [Hacker News discussion of Uncle Bob Martin's post](https://news.ycombinator.com/item?id=49074693),
+  “My current strategy is to not read any of the code written by my agents”
+- Tools named in the description: [Claude Code](https://claude.com/product/claude-code),
+  [Cursor](https://cursor.com/) and [Codex](https://openai.com/codex/)
+
+> Do not stop understanding the software. Stop using the amount of code you read as a
+> proxy for the quality of your control.
+
+### My salary is public. Here is the page.
+
+2026-07-30 · https://davideghiotto.it/journal/ral-in-chiaro · Transparency, RAL, EU 2023/970
+
+_Gross figures behind a one-time-code email gate, expiring in an hour, fail-closed — and why the EU pay transparency rules in force since 7 June 2026 make hiding them pointless._
+
+I publish what I earn. Not a range, not "competitive" — the gross annual figure, plus
+every bump since the first offer in 2019. It lives at [/ral](/ral).
+
+Total transparency is easy to claim and cheap to fake. Salary is the one number that
+tests it, because it's the one everybody is trained to hide.
+
+#### Why now: the law moved first
+
+[Directive (EU) 2023/970](https://eur-lex.europa.eu/eli/dir/2023/970/oj) on pay
+transparency had to be transposed by **7 June 2026**. Italy did it with **D.Lgs. 7
+maggio 2026, n. 96**, in force from that same date. Three things changed, for employers
+of any size:
+
+| Before | Now |
+|---|---|
+| Job ads said "salary commensurate with experience" | Pay level or range must be stated **before** the interview |
+| "What do you earn today?" opened every call | Asking a candidate's **pay history is banned** |
+| Pay-secrecy clauses in contracts | Void — you can't be stopped from discussing your own pay |
+
+Add the reporting duties (gap disclosure at 100+ employees, mandatory joint assessment
+above a 5% unexplained gap) and the direction is one-way: **pay opacity is being
+legislated out.** Publishing my own number isn't activism anymore. It's early
+compliance with the norm everybody is about to live in.
+
+The asymmetry was never neutral, either. The company knows the whole band. The
+candidate knows a rumour. Whoever guesses first, loses.
+
+#### How the page works
+
+Screenshots below use **placeholder figures** — the real ones only exist behind the
+gate.
+
+Locked by default. The trajectory renders, the employers render, the amounts don't.
+
+![The RAL chart before unlocking: employer bands visible, figures blurred](/ral-shot-locked.avif)
+
+One step to open it: a real email, a one-time code.
+
+![The access gate asking for a work email before sending a one-time code](/ral-shot-gate.avif)
+
+Verified, and the numbers appear — with a visible one-hour clock on the session.
+
+![Unlocked stats: current RAL, total growth, multiple, and the expiry countdown](/ral-shot-unlocked.avif)
+
+Then the whole history: every bump, dated, coloured by employer.
+
+![The unlocked chart with each RAL step and per-company cards underneath](/ral-shot-chart.avif)
+
+#### The rules I built into it
+
+- **Amounts never ship to the browser.** The bundle carries companies and dates. The
+  figures live only in `ral-gate`, a small service that answers after verification.
+- **Fail-closed.** Service down, token expired, misconfigured env — the page stays
+  locked. Never the other way round.
+- **One hour.** Unlocks expire server-side; the countdown is on screen, not hidden.
+- **Real mailboxes only.** Disposable domains are rejected on shape, on blocklist, and
+  on MX host — the layer that catches temp-mail domains registered yesterday.
+- **Symmetry.** I see who asked: address, domain, time. You see my salary. Fair trade.
+
+Transparency isn't giving up leverage. It's refusing to pretend I don't have any.
+
+### I detached everything: Vercel, Supabase, Clerk
+
+2026-07-26 · https://davideghiotto.it/journal/ho-staccato-tutto · Self-hosting, Docker, VPS
+
+_One VPS, one docker-compose, Traefik in front, Better Auth instead of Clerk — and what self-hosting actually costs you in exchange._
+
+Managed services are wonderfully convenient to start with and perfectly fine up to
+the first tier. The problem comes later.
+
+> Managed services pay off at the beginning and up to the first tier, but enterprise
+> pricing gets high relative to the performance you get: once you're that committed,
+> self-hosting is worth it.
+> — [stream @ 01:17:26](https://www.youtube.com/watch?v=ubpckz1sTLY&t=4646s)
+
+I did it live, on a real app already online.
+
+#### Before and after
+
+| Layer | Before | After |
+|---|---|---|
+| Frontend | [Vercel](https://vercel.com/) | [Docker](https://www.docker.com/) on a VPS |
+| Database | [Neon](https://neon.tech/) / [Supabase](https://supabase.com/) | Postgres in the compose |
+| Backend | [Render](https://render.com/) | A service in the compose |
+| Auth | [Clerk](https://clerk.com/) | [Better Auth](https://www.better-auth.com/) |
+| Proxy / TLS | bundled with the PaaS | [Traefik](https://traefik.io/) + [Let's Encrypt](https://letsencrypt.org/) |
+| Deploy / DX | push to Vercel | [Dokploy](https://dokploy.com/) on [Hetzner](https://www.hetzner.com/) |
+
+Everything in **one** `docker-compose`: db + server + web. Custom domain, secrets in
+the panel, automatic HTTPS.
+
+The part I didn't expect:
+
+> **Dead easy** — I'd half-done it by accident before the stream.
+> — [@ 00:14:38](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=878s)
+
+[Claude Code](https://claude.com/claude-code) drove most of it over SSH.
+
+#### Docker is the first piece to learn
+
+> Learn Docker: it's the first thing you hit when you self-host, and you hit it
+> constantly in any serious project.
+> — [@ 02:08:38](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=7718s)
+
+You don't need it memorised — you need to be able to **read** it. From there, a
+compose file with three services stops being scary.
+
+The second piece is the deploy layer, and this is the argument that actually
+convinces:
+
+> [Dokploy](https://dokploy.com/) gives you Vercel-like DX — versioning, webhooks,
+> auto-deploy on push — but entirely self-hosted.
+> — [@ 00:25:07](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=1507s)
+
+You're not giving up the convenience: you're relocating it. That's why I'm moving all
+serious projects onto a VPS now.
+
+#### The four deployment tiers
+
+1. **Vibe-coding tool** with a built-in publish button
+2. **PaaS free tier** — Vercel/Netlify + Supabase/Neon
+3. **Paid PaaS** — plans cluster around ~$20 and ~$100/month
+4. **Pro: self-hosting** — detach everything and take the machine
+   ([@ 00:12:46](https://www.youtube.com/watch?v=-XmrA0TF__U&t=766s))
+
+The fourth tier is where I landed, and it isn't the right call for everyone.
+
+#### How far this goes: sharp
+
+With [sharp](https://sharp.davideghiotto.it/) — the self-hosted Slack + Notion + Miro
+replacement — I pushed the principle to its limit: **every layer** on a single VPS.
+Auth, collaborative docs, whiteboard, even **real-time audio/video streaming**. No
+external SaaS
+([@ 02:03:39](https://www.youtube.com/watch?v=qYqGsOKy40w&t=7419s)).
+
+The framing that came out of it, and the one I find most useful:
+
+> Everything **around** your development tool can be swapped for self-hosted open
+> source. The only thing you can't replace is the core: the tool you build with.
+> — [@ 01:45:51](https://www.youtube.com/watch?v=qYqGsOKy40w&t=6351s)
+
+#### What you pay instead
+
+It isn't free, it's **moved**:
+
+- **The box and its upkeep.** Updates, backups, certificates, monitoring — yours.
+- **The first curve.** The first reverse proxy costs time; the second doesn't.
+- **No per-seat pricing, no enterprise multiplier**, and your data stays where yours
+  is.
+
+A side note: I also run a small LAN server at home (a Raspberry Pi with a few
+containers) for light jobs — like downloading audio files that a known cloud IP would
+get blocked for
+([@ 02:14:09](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=8049s)). Not everything
+belongs on a VPS; some things are better off in the living room.
+
+**If you're on a managed service's first tier, stay there. If you've started reading
+the enterprise pricing page, it's time to try.**
+
+#### References
+
+| Moment | Source |
+|---|---|
+| The whole session: detaching the app from managed services | [@ 00:14:22](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=862s) |
+| VPS + Dokploy guided by Claude: "dead easy" | [@ 00:14:38](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=878s) |
+| Dokploy = Vercel-like DX, self-hosted | [@ 00:25:07](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=1507s) |
+| Full self-hosting: Vercel, Supabase and Clerk detached | [@ 01:40:21](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=6021s) |
+| The "pro tier": detach all, full control, lower cost | [@ 00:12:46](https://www.youtube.com/watch?v=-XmrA0TF__U&t=766s) |
+| Plan: strip every managed service, keep only Clerk | [@ 01:16:03](https://www.youtube.com/watch?v=ubpckz1sTLY&t=4563s) |
+| Enterprise pricing vs performance: self-hosting wins | [@ 01:17:26](https://www.youtube.com/watch?v=ubpckz1sTLY&t=4646s) |
+| sharp: every layer self-hosted, auth → video, no SaaS | [@ 02:03:39](https://www.youtube.com/watch?v=qYqGsOKy40w&t=7419s) |
+| Everything around the core tool is replaceable; the core isn't | [@ 01:45:51](https://www.youtube.com/watch?v=qYqGsOKy40w&t=6351s) |
+| Learn Docker: you hit it constantly | [@ 02:08:38](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=7718s) |
+| Home LAN server with containers for light jobs | [@ 02:14:09](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=8049s) |
+
+Sources are indexed in [Channeling](https://channeling.davideghiotto.it/):
+`topics/self-hosting`, `topics/container-orchestration`, `topics/reverse-proxy`,
+`topics/self-hosted-authentication`.
+
+### The cost is not the price of a token
+
+2026-07-26 · https://davideghiotto.it/journal/il-costo-non-e-il-prezzo-del-token · Token efficiency, Agents, LLM cost
+
+_Sonnet 5 is cheaper per token and still cost me more: 15 subagents, a saturated context, a million tokens. What I measure instead._
+
+Every model comparison I read lines the prices up: this one costs X per million
+tokens, that one costs Y. People pick the lower number, then wonder why the bill went
+up.
+
+The number on the pricing page is not what you pay.
+
+> What you pay is **total tokens burned per completed task**, not the price per
+> token. — [stream @ 00:02:18](https://www.youtube.com/watch?v=_tx5HibNMW4&t=138s)
+
+#### The case that proved it to me
+
+Sonnet 5 is cheaper per token than Opus. On one
+[Drizzle](https://orm.drizzle.team/) refactor it spawned **15 subagents** to explore
+the codebase and couldn't stop itself: saturated context, repeated compactions, past
+a million tokens.
+
+> It consumes less per token, but so many more of them that it ends up worse than
+> Opus. — [stream @ 00:02:24](https://www.youtube.com/watch?v=_tx5HibNMW4&t=144s)
+
+Slower **and** more expensive than the "expensive" model I was avoiding to save
+money. Knowing when to stop is as much a quality of an orchestrator as raw capability
+is.
+
+The trap exists at the top end too. Fable 5, running 3–4 instances in parallel,
+burned a 5-hour usage window in about **one**
+([@ 00:43:57](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=2637s)). Extremely
+capable, extremely voracious: it orchestrates executors that consume on their own, so
+on tasks that aren't genuinely hard it eats far more than Opus
+([@ 01:59:24](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=7164s)). Save it for when
+it's needed. GPT-5.5, by comparison, is notably more efficient
+([@ 02:06:09](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=7569s)).
+
+#### The three levers I actually pull
+
+| Lever | What changes |
+|---|---|
+| **Right effort, not maximum** | A smart model at `high` effort finishes without iterating, so token use stays low. `Max` has diminishing returns |
+| **Delegate by complexity** | Hard work to the strong model, standard work to the cheap one. Same delegation you'd do with people |
+| **Don't regenerate what exists** | The biggest lever of all: reuse open source instead of generating from zero |
+
+The curve to push down is **tokens against complexity**: stay under the threshold and
+reach for cheaper models below it
+([@ 00:31:39](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=1899s)).
+
+#### The skills: three different axes of the same problem
+
+They aren't tricks, they're three distinct points of attack
+([@ 01:00:05](https://www.youtube.com/watch?v=ubpckz1sTLY&t=3605s)):
+
+- **caveman** → compresses the final **output**.
+- **ponytail** → cuts the amount of **code** written. Less code = less to generate
+  and maintain: excess code is debt for agents too.
+- **headroom** → compresses the local **context**.
+
+And the rule I repeat constantly:
+
+> Generalize when you see the occasion, not before. Premature generalization is debt
+> — for humans and for agents.
+> — [@ 01:03:29](https://www.youtube.com/watch?v=ubpckz1sTLY&t=3809s)
+
+#### The opposite way to get it wrong: *tokenmaxxing*
+
+The dev chat coined the term: hoarding API keys and subscriptions
+([DeepSeek](https://www.deepseek.com/), Kimi, [OpenAI](https://openai.com/),
+[Mistral](https://mistral.ai/) on one side; [Cursor](https://cursor.com/),
+[Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex/),
+opencode on the other) while being unable to saturate a single one. FOMO dressed as
+strategy: the credits go unused while you chase the next release.
+
+#### Takeaway
+
+**Before switching models to save money, measure how many tokens the one you already
+use spends finishing _one_ real task.** In my experience the answer points at your
+prompts, not your provider.
+
+#### References
+
+Every link opens the video at the exact second.
+
+| Moment | Source |
+|---|---|
+| Slow + inefficient = costly, in usage and in tokens | [@ 00:02:18](https://www.youtube.com/watch?v=_tx5HibNMW4&t=138s) |
+| Consumes less per token but so many more: worse than Opus | [@ 00:02:24](https://www.youtube.com/watch?v=_tx5HibNMW4&t=144s) |
+| 15 subagents on one refactor, past 1M tokens | [@ 00:01:42](https://www.youtube.com/watch?v=_tx5HibNMW4&t=102s) |
+| Fable burned a 5-hour window in ~1 | [@ 00:43:57](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=2637s) |
+| GPT-5.5 notably more token-efficient | [@ 02:06:09](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=7569s) |
+| Effort + delegation instead of always maxing out | [@ 00:05:26](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=326s) |
+| `high` effort: finishes without iterating, low token use | [@ 00:32:47](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=1967s) |
+| Push the token/complexity curve down | [@ 00:31:39](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=1899s) |
+| Fable orchestrates Opus/Sonnet: costly, burns fast | [@ 01:04:46](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=3886s) |
+| On easier tasks it eats more than Opus | [@ 01:59:24](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=7164s) |
+| caveman / ponytail / headroom: three saving axes | [@ 01:00:05](https://www.youtube.com/watch?v=ubpckz1sTLY&t=3605s) |
+| Generalize when you see the occasion, not before | [@ 01:03:29](https://www.youtube.com/watch?v=ubpckz1sTLY&t=3809s) |
+
+Sources are indexed in [Channeling](https://channeling.davideghiotto.it/):
+`topics/token-efficiency`, `topics/effort-levels`, `topics/context-management`.
+
+### The orchestrator doesn't write code
+
+2026-07-26 · https://davideghiotto.it/journal/orchestratore-non-scrive-codice · Orchestration, Context, Delegation
+
+_Fable plans and dispatches, Codex executes, Grok takes the routine UI. Isolated subagents burn more raw tokens and cost less — here's why._
+
+The first mistake I made: take the strongest model and use it for everything.
+Orchestrate, decide, write, fix. It looks like the obvious call — it's the most capable
+one — and it's the fastest way to burn a usage window.
+
+#### The pattern: real delegation
+
+| Role | Who | What it does |
+|---|---|---|
+| **Orchestrator** | Fable | Plans, splits, dispatches. **Never executes** |
+| **Heavy executor** | [GPT-5.6 Codex](https://openai.com/codex/) | The big work, in isolated subagents |
+| **Cheap executor** | [Grok 4.5](https://grok.com/) via [Cursor](https://cursor.com/) | Standard and aesthetic UI |
+
+> Fable stays **strictly** an orchestrator: it plans and dispatches, it doesn't
+> execute. Execution goes to isolated subagents on cheaper models.
+> — [stream @ 00:39:12](https://www.youtube.com/watch?v=qYqGsOKy40w&t=2352s)
+
+The routing key is **complexity**, not budget: hard work to the powerful model, simple
+work to the cheaper one — exactly how you delegate with people
+([@ 00:35:31](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=2131s)). The expensive
+model stays orchestrator and advisor
+([@ 02:23:31](https://www.youtube.com/watch?v=qYqGsOKy40w&t=8611s)).
+
+Two details that sound pedantic and aren't:
+
+1. **Write the model name exactly** — "GPT 5.6" — in the dispatch instruction, or the
+   orchestrator picks a different one
+   ([@ 00:39:31](https://www.youtube.com/watch?v=qYqGsOKy40w&t=2371s)).
+2. **Let it choose the effort per task.** Deterministically pinning one model per
+   subagent type — as some defaults do — is not what I want: whoever knows the task
+   should choose the horsepower
+   ([@ 01:07:15](https://www.youtube.com/watch?v=qYqGsOKy40w&t=4035s)).
+
+#### The counterintuitive part
+
+> Giving every task a subagent with an **isolated context** consumes **more raw
+> tokens** overall. And it costs **less**.
+> — [@ 01:10:55](https://www.youtube.com/watch?v=qYqGsOKy40w&t=4255s)
+
+The reason is entirely compaction. Each subagent stays on a small scope and reports
+back **only its result**: the main thread never fills up, so you never enter the
+expensive compaction cycle — and compaction is lossy, it loses information, and when
+the context gets too tight it blocks complex work outright.
+
+**Fewer compactions and tighter focus beat the raw token count**
+([@ 01:11:11](https://www.youtube.com/watch?v=qYqGsOKy40w&t=4271s)).
+
+The corollary worth keeping in mind:
+
+> The context you watch is not the spend. The main thread can look calm while
+> subagents burn credit underneath.
+> — [@ 00:54:44](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=3284s)
+
+That's why you want a **status line** showing context plus the 5-hour and 7-day limits
+per chat ([@ 02:02:20](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=7340s)).
+
+#### Knowing when to stop
+
+The quality I underrated in an orchestrator isn't capability: it's **self-restraint**.
+
+> On one [Drizzle](https://orm.drizzle.team/) refactor, Sonnet 5 spawned **15
+> subagents** to explore the codebase and couldn't arrest itself: past a million
+> tokens. — [@ 00:01:42](https://www.youtube.com/watch?v=_tx5HibNMW4&t=102s)
+
+None of those explorations was wrong in isolation. The failure was never deciding that
+enough had been read
+([@ 00:02:39](https://www.youtube.com/watch?v=_tx5HibNMW4&t=159s)).
+
+**A good orchestrator is the one that closes early, not the one that opens a lot.**
+
+#### One trick for codebase context
+
+Putting `/graphify update` in `CLAUDE.md` makes the agent refresh the repo's map at the
+end of each task: on the next task it navigates the existing graph instead of
+rebuilding context from scratch
+([@ 00:12:52](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=772s)).
+
+Same principle behind [Channeling](https://channeling.davideghiotto.it/): index once,
+then query.
+
+#### If you're starting out: don't
+
+This is later-stage work.
+
+> Subagents are an advanced optimisation: master **one** tool before you think about
+> orchestrating. — [@ 00:03:54](https://www.youtube.com/watch?v=i5Yqx-ZIwjQ&t=234s)
+
+An operational note for when you get there: with 3–4 instances in parallel, **avoid git
+worktrees** so the agents don't trample each other's files
+([@ 00:44:21](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=2661s)). But those are
+problems worth having only once the rest already works.
+
+#### References
+
+| Moment | Source |
+|---|---|
+| Fable as orchestrator only; execution to Codex/Grok | [@ 00:39:12](https://www.youtube.com/watch?v=qYqGsOKy40w&t=2352s) |
+| "Execution subagents should use the Codex CLI with GPT-5.6" | [@ 00:39:19](https://www.youtube.com/watch?v=qYqGsOKy40w&t=2359s) |
+| Write the model name exactly | [@ 00:39:31](https://www.youtube.com/watch?v=qYqGsOKy40w&t=2371s) |
+| Deterministic per-subagent pinning is undesirable | [@ 01:07:15](https://www.youtube.com/watch?v=qYqGsOKy40w&t=4035s) |
+| Isolated contexts: more raw tokens, lower total cost | [@ 01:10:55](https://www.youtube.com/watch?v=qYqGsOKy40w&t=4255s) |
+| They avoid compaction and stay focused | [@ 01:11:11](https://www.youtube.com/watch?v=qYqGsOKy40w&t=4271s) |
+| Standard UI to cheap subagents; the expensive one advises | [@ 02:23:31](https://www.youtube.com/watch?v=qYqGsOKy40w&t=8611s) |
+| Fable orchestrates, explicit edits go to executors | [@ 00:33:26](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=2006s) |
+| Delegate like real life: complexity → horsepower | [@ 00:35:31](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=2131s) |
+| Fan-out: 5 Opus 4.8 agents at max budget, ~30k tokens | [@ 02:06:32](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=7592s) |
+| 15 subagents on one refactor, past 1M tokens | [@ 00:01:42](https://www.youtube.com/watch?v=_tx5HibNMW4&t=102s) |
+| "Doesn't know when to stop": an orchestration flaw | [@ 00:02:39](https://www.youtube.com/watch?v=_tx5HibNMW4&t=159s) |
+| Main-thread context is not tokens consumed | [@ 00:54:44](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=3284s) |
+| Small context → lossy compaction | [@ 00:55:52](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=3352s) |
+| 3–4 parallel instances, no worktrees | [@ 00:44:21](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=2661s) |
+| `/graphify update` in CLAUDE.md to avoid rebuilding context | [@ 00:12:52](https://www.youtube.com/watch?v=6JAmrUIjDM0&t=772s) |
+| Subagents are an advanced optimisation: one tool first | [@ 00:03:54](https://www.youtube.com/watch?v=i5Yqx-ZIwjQ&t=234s) |
+
+Sources are indexed in [Channeling](https://channeling.davideghiotto.it/):
+`topics/agentic-orchestration`, `topics/model-delegation`, `topics/context-management`.
+
+### Reuse beats regeneration
+
+2026-07-26 · https://davideghiotto.it/journal/riusare-batte-rigenerare · Open source, References, Design
+
+_Generating from scratch produces slop and costs the most. Affine's backend, AppFlowy and tldraw got me a real-time product in one session._
+
+It's the lesson I repeat most, and also the one that has saved me the most time and
+the most tokens.
+
+> Generating **from scratch** produces slop and costs the most. Start from something
+> that exists, stable and well-made, then drift away from it: the jump in quality is
+> enormous. — [stream @ 00:42:59](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=2579s)
+
+#### It holds across every medium
+
+| Domain | From scratch | With a reference |
+|---|---|---|
+| **3D** | prompt → generic model | start from existing open assets |
+| **Images** | standard output | a real reference changes everything ([Mobbin](https://mobbin.com/), [Pinterest](https://pinterest.com/)) |
+| **Video** | inconsistent across frames | supply the **keyframes**, the model fills the gaps |
+| **UI** | clean but anonymous slop | hand every tool the same reference image |
+
+On video the point is sharp: you have to give the key images and let the model fill
+the gaps, because from a prompt alone it can't stay consistent
+([@ 01:22:10](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=4930s)). On UI, in the
+vibe-coding tool shootout I handed every tool the same reference image — the cheapest
+way to convey an aesthetic without describing it in words
+([@ 00:02:30](https://www.youtube.com/watch?v=NTtPD1Olpwo&t=150s)).
+
+Skills like `frontend-design` help de-slop because they ask the right questions — but
+they're **enhancers**. The reference is the lever
+([@ 01:20:37](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=4837s)).
+
+#### From visual references to whole codebases
+
+With [sharp](https://sharp.davideghiotto.it/) I took the principle a level up: not
+images, but entire **open-source products**.
+
+- **[Affine](https://affine.pro/)** → the [Rust](https://www.rust-lang.org/) backend lifted wholesale
+- **[AppFlowy](https://appflowy.io/)** → the collaborative docs
+- **[tldraw](https://tldraw.dev/)** → the infinite canvas
+
+> Reuse and recompose existing open-source products instead of reinventing the wheel —
+> **this holds with agents too**.
+> — [@ 00:30:47](https://www.youtube.com/watch?v=qYqGsOKy40w&t=1847s)
+
+The result: the real-time, multi-user infrastructure of a Slack + Notion + Miro
+replacement assembled in **one live session**
+([@ 02:20:45](https://www.youtube.com/watch?v=qYqGsOKy40w&t=8445s)).
+
+And the honest part, worth more than the demo:
+
+> The real-time audio/video infrastructure worked better than expected on the first
+> try. The hard, still-unfinished part is the **UI/UX**, not the technology
+> underneath. — [@ 02:19:00](https://www.youtube.com/watch?v=qYqGsOKy40w&t=8340s)
+
+On the cost side it was also the session's **single largest saving**: you don't pay
+tokens to regenerate what already exists
+([@ 00:14:02](https://www.youtube.com/watch?v=qYqGsOKy40w&t=842s)).
+
+#### Two operational details
+
+**1. Start at low detail.** Give the references, ask for a rough version, then raise
+the detail incrementally
+([@ 00:55:43](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=3343s)).
+
+**2. Refuse the questionnaire.**
+
+> "Don't ask me too many questions, just start and we'll build incrementally with
+> feedback." — [@ 00:56:11](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=3371s)
+
+Twenty clarifying questions up front are tokens spent on information you'd have given
+in the first round of feedback anyway.
+
+#### The edge case: being your own reference
+
+Something I started doing during streams: **seeding keywords into the transcript as I
+speak**, so that later my own tooling can search that transcript and find the exact
+moment to clip on its own
+([@ 00:49:19](https://www.youtube.com/watch?v=ubpckz1sTLY&t=2959s)).
+
+I'm planting anchors up front instead of making something scan blindly. It's also why
+[Channeling](https://channeling.davideghiotto.it/) exists — the archive that indexes
+what I watch with citations down to the second.
+
+**The question to ask before every prompt: does something good already exist to start
+from?** Nine times out of ten, yes.
+
+#### References
+
+| Moment | Source |
+|---|---|
+| Start from something stable then drift; from scratch is costly | [@ 00:42:59](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=2579s) |
+| De-slopping: human references + skills as enhancers | [@ 01:20:37](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=4837s) |
+| Video: supply keyframes, the model fills the gaps | [@ 01:22:10](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=4930s) |
+| Same reference image handed to every tool in the shootout | [@ 00:02:30](https://www.youtube.com/watch?v=NTtPD1Olpwo&t=150s) |
+| Reuse Affine/AppFlowy source instead of writing from scratch | [@ 00:13:39](https://www.youtube.com/watch?v=qYqGsOKy40w&t=819s) |
+| You don't pay tokens to regenerate what exists | [@ 00:14:02](https://www.youtube.com/watch?v=qYqGsOKy40w&t=842s) |
+| Recompose OSS instead of reinventing — holds with agents | [@ 00:30:47](https://www.youtube.com/watch?v=qYqGsOKy40w&t=1847s) |
+| Real-time multi-user infra in a single live session | [@ 02:20:45](https://www.youtube.com/watch?v=qYqGsOKy40w&t=8445s) |
+| Audio/video worked first try; UI/UX is the hard part | [@ 02:19:00](https://www.youtube.com/watch?v=qYqGsOKy40w&t=8340s) |
+| References + low detail, then raise incrementally | [@ 00:55:43](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=3343s) |
+| No questions up front: start and iterate on feedback | [@ 00:56:11](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=3371s) |
+| Seeding transcript keywords to find moments later | [@ 00:49:19](https://www.youtube.com/watch?v=ubpckz1sTLY&t=2959s) |
+
+Sources are indexed in [Channeling](https://channeling.davideghiotto.it/):
+`topics/reference-driven-generation`, `topics/token-efficiency`, `topics/ui-design`.
+
+### I stopped writing code in December
+
+2026-07-26 · https://davideghiotto.it/journal/ho-smesso-di-scrivere-codice · Career, Developer role, Agents
+
+_Copilot, Cursor, September, December — the four steps that took me from typing code to directing it, and why that's 0 to 1, not 10 to 12._
+
+That's not a hype line. It's a date.
+
+| When | What changed |
+|---|---|
+| **Copilot** | Autocomplete for the boring work |
+| **Cursor, Apr 2025** | First big jump: full-stack prototypes |
+| **Sep 2025** | Models jump; for me: prompts + tab-complete |
+| **Dec 2025** | The definitive jump: **I stopped writing code** |
+
+> I've practically stopped writing software myself: I delegate — always supervising —
+> to generative AI.
+> — [video @ 00:01:13](https://www.youtube.com/watch?v=i5Yqx-ZIwjQ&t=73s)
+
+I delegate. I supervise. I didn't stop working: I work on a different level
+([timeline @ 01:29:06](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=5346s)).
+
+#### Code was always a tool
+
+This is the part I think many people get wrong, and got wrong before AI too. Code was
+never the goal: it's the means. The real skill is functional reasoning and clarity of
+thought — the best developers I've seen were never the ones writing the purest
+function.
+
+Now that skill is **the only scarce thing left**. The rest — syntax, boilerplate, the
+API call you can't remember — got cheap.
+
+> These tools took my capability **from 0 to 1, not from 10 to 12**.
+> — [@ 01:15:47](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=4547s)
+
+Things previously infeasible for me became possible: a 3D browser game, this channel,
+[sharp](https://sharp.davideghiotto.it/). I didn't get 20% better at the work I already
+did: I opened categories of work that were closed.
+
+#### The seven levels, and knowing where to stop
+
+I have my own reading — not a standard — of where you sit on the AI spectrum
+([@ 00:02:11](https://www.youtube.com/watch?v=SpjoxMaH7kw&t=131s)):
+
+1. **Passive consumer** — ChatGPT/Gemini/Claude as an enhanced browser
+2. **Prompt power user** — roles, rules, examples; light automation
+3. **Vibe coder** — simple apps and sites with [Lovable](https://lovable.dev/), [Bolt](https://bolt.new/), [v0](https://v0.dev/), [Replit](https://replit.com/)
+4. **AI user / advanced dev** — you drive the agents: [Cursor](https://cursor.com/), [Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex/)
+5. **API integrator** — AI becomes a feature of your product
+6. **Applied AI engineer** — complex systems: multi-agent orchestration, RAG, tool use, memory
+7. **AI researcher** — you create new models. An ontological jump: the researchers inside the frontier labs
+
+The useful part isn't the ranking, it's the **pair of levels**: where you are and where
+you want to get to. Knowing where to **stop** is worth as much as knowing where to
+climb — professional use and hobby have different targets. Level 7 is
+[out of scope](https://www.youtube.com/watch?v=SpjoxMaH7kw&t=269s) for the channel, and
+for 99% of us. Past level 4 the path bends toward the programmer and the applied AI
+engineer ([@ 00:03:24](https://www.youtube.com/watch?v=SpjoxMaH7kw&t=204s)).
+
+The opposite extreme is the **vibe coder**: someone who builds sites and apps without
+being able to program
+([@ 00:00:45](https://www.youtube.com/watch?v=NTtPD1Olpwo&t=45s)). I don't say that with
+contempt — it's proof of how far the barrier to entry dropped.
+
+#### On jobs: I'm not pessimistic
+
+> With AI the total amount of work **increases**, and it's higher quality. It doesn't
+> mean fewer jobs. — [@ 01:26:23](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=5183s)
+
+The friction I actually see isn't economic, it's **human**: some colleagues resist
+adoption precisely because these tools automate the manual work they're good at. It's
+an enterprise-adoption dynamic, not a layoff wave — and in Italy the rapid US-style
+cuts are rare
+([@ 01:26:26](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=5186s)).
+
+#### What I'd tell myself in 2024
+
+**Don't fossilize, and don't throw away what you studied.**
+
+> University and what you studied still count. But don't fossilize: accept the jump.
+> — [@ 02:19:04](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=8344s)
+
+The two fears are symmetrical and both wrong: "none of what you know matters anymore"
+and "it's all hype, I'll carry on as before". What's left is taste, the ability to
+steer, and judgment about what's worth building.
+
+Nobody automates those three — for now.
+
+#### References
+
+| Moment | Source |
+|---|---|
+| Stopped writing software; delegate with supervision | [@ 00:01:13](https://www.youtube.com/watch?v=i5Yqx-ZIwjQ&t=73s) |
+| Timeline Copilot → Cursor → Sep → Dec 2025 | [@ 01:29:06](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=5346s) |
+| "0 to 1, not 10 to 12": the barrier collapsed | [@ 01:15:47](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=4547s) |
+| Don't throw away your studies, don't fossilize | [@ 02:19:04](https://www.youtube.com/watch?v=UwMhqq9Evxk&t=8344s) |
+| The seven levels — a personal interpretation | [@ 00:02:11](https://www.youtube.com/watch?v=SpjoxMaH7kw&t=131s) |
+| Past level 4 the path bends to applied AI | [@ 00:03:24](https://www.youtube.com/watch?v=SpjoxMaH7kw&t=204s) |
+| L7 is an ontological jump, out of scope | [@ 00:04:29](https://www.youtube.com/watch?v=SpjoxMaH7kw&t=269s) |
+| What you can do depends on your level | [@ 00:05:51](https://www.youtube.com/watch?v=SpjoxMaH7kw&t=351s) |
+| The "vibe coder" builds without being able to program | [@ 00:00:45](https://www.youtube.com/watch?v=NTtPD1Olpwo&t=45s) |
+| Work increases and is higher quality | [@ 01:26:23](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=5183s) |
+| Italy rarely sees rapid US-style layoffs | [@ 01:26:26](https://www.youtube.com/watch?v=LIvW0-c-kUI&t=5186s) |
+
+Sources are indexed in [Channeling](https://channeling.davideghiotto.it/):
+`topics/developer-role-shift`, `topics/ai-proficiency-levels`, `topics/vibe-coding`.
+
+## How I work
+
+- Performance and architectural clarity over cleverness
+- Developer experience is a product feature
+- Systems that scale technically and organizationally
+- AI-assisted workflows: Claude Code, Codex, Cursor, Cline

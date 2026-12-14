@@ -8,6 +8,7 @@ import {
   cvPrompt,
   cvUi,
   llmsTxt,
+  ME_URL,
   pdfPath,
   yearsOfExperience,
 } from "./cv";
@@ -85,6 +86,7 @@ describe("generated cv files", () => {
   it("llms.txt points at every copy", () => {
     expect(read("llms.txt")).toBe(llmsTxt());
     for (const lang of LANGS) expect(llmsTxt()).toContain(pdfPath(lang));
+    expect(llmsTxt()).toContain(ME_URL);
   });
 
   it("ships a PDF per language", () => {
@@ -101,11 +103,13 @@ describe("ask-an-AI prompt", () => {
     const bare = cvPrompt("en", "");
     expect(bare).toContain(cvMarkdown("en"));
     expect(bare).not.toContain("<job>");
+    expect(bare).toContain(ME_URL);
+    expect(cvPrompt("it", "")).toContain(ME_URL);
     const withJob = cvPrompt("it", "  Senior React  ");
     expect(withJob).toContain("<job>\nSenior React\n</job>");
   });
 
   it("caps a pasted role so the link stays openable", () => {
-    expect(cvPrompt("en", "x".repeat(20000)).length).toBeLessThan(cvMarkdown("en").length + 4000);
+    expect(cvPrompt("en", "x".repeat(20000)).length).toBeLessThan(cvMarkdown("en").length + 4500);
   });
 });
