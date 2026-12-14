@@ -20,7 +20,7 @@ Daily drivers: Cursor, Claude Code, Codex, Cline.
 
 - AI-assisted software development workflows, end to end
 - Custom LLM integrations: chatbots and agent-based systems
-- MCP architecture — tools and servers agents can call (Bitcompass)
+- MCP architecture — tools and servers agents can call
 
 ## Experience
 

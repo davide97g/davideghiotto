@@ -20,7 +20,7 @@ Strumenti quotidiani: Cursor, Claude Code, Codex, Cline.
 
 - Workflow di sviluppo software assistiti dall'AI, end to end
 - Integrazioni LLM su misura: chatbot e sistemi ad agenti
-- Architettura MCP — tool e server che gli agenti possono usare (Bitcompass)
+- Architettura MCP — tool e server che gli agenti possono usare
 
 ## Esperienza
 

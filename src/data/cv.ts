@@ -104,12 +104,12 @@ export const cv = {
       en: [
         "AI-assisted software development workflows, end to end",
         "Custom LLM integrations: chatbots and agent-based systems",
-        "MCP architecture — tools and servers agents can call (Bitcompass)",
+        "MCP architecture — tools and servers agents can call",
       ],
       it: [
         "Workflow di sviluppo software assistiti dall'AI, end to end",
         "Integrazioni LLM su misura: chatbot e sistemi ad agenti",
-        "Architettura MCP — tool e server che gli agenti possono usare (Bitcompass)",
+        "Architettura MCP — tool e server che gli agenti possono usare",
       ],
     } satisfies Localized<string[]>,
   },
