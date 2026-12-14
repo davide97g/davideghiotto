@@ -95,14 +95,13 @@ export default function CvPaper({ lang }: { lang: LangId }) {
               <h3>
                 {p.name} <span>· {p.tagline[lang]}</span>
               </h3>
-              <span className="cv-paper-period">{formatPeriod(p.start, p.end, lang)}</span>
+              <span className="cv-paper-period">
+                {p.kind[lang]} · {formatPeriod(p.start, p.end, lang)}
+              </span>
             </div>
+            {/* Two pages hold six projects only as one paragraph each: the bullets
+                stay on the page and in the Markdown copy. */}
             <p>{p.summary[lang]}</p>
-            <ul>
-              {p.highlights[lang].map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
             <p className="cv-paper-tags">
               {p.links.map((l, i) => (
                 <span key={l.url}>

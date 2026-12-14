@@ -95,38 +95,109 @@
   ],
   "projects": [
     {
-      "name": "Sonarflow",
-      "description": "AI-enhanced code quality CLI. Extended an open-source SonarQube CLI with AI-assisted issue resolution.",
+      "name": "YouTube & socials",
+      "description": "Building real things with AI, in public. An Italian channel on building with AI agents — live builds, custom hardware, games and tooling — cut into long-form notes on this site and into shorts and carousels on Instagram.",
       "highlights": [
-        "Automated issue fetching and analysis from SonarQube / SonarCloud",
-        "AI-driven fix suggestions, integrated into developer workflows",
-        "Distributed as an npm package for DevOps integration"
+        "50+ videos and live streams, from Claude Code workflows to a macropad that talks back",
+        "A journal of notes that quote the streams by timestamp",
+        "Instagram as @ai_quack, plus an open-source workshop at dacoder.it"
       ],
       "keywords": [
-        "Node.js",
-        "TypeScript",
-        "SonarQube",
-        "LLM"
+        "YouTube",
+        "Live streaming",
+        "Instagram",
+        "Writing"
       ],
-      "startDate": "2025-10",
-      "url": "https://www.sonarflow.dev/"
+      "type": "Community",
+      "url": "https://www.youtube.com/channel/UCp-6Cv5ksm2mY-xLJqvLVKw"
     },
     {
-      "name": "Bitcompass",
-      "description": "Modular web architecture toolkit. A reusable toolkit for bootstrapping scalable web applications with a standardized architecture and developer tooling.",
+      "name": "Videogiochi",
+      "description": "31 childhood games, rebuilt with AI, one a day. A December advent calendar: every day a door opens on a game from my childhood, rebuilt with AI and playable in the browser. Whoever sets the high score ends up in the next day's video.",
       "highlights": [
-        "Modular frontend structure with TypeScript and a modern build setup",
-        "Supabase integrated for auth and backend services",
-        "Built to speed up project setup and enforce code quality across teams"
+        "A new playable web game shipped every day for 31 days",
+        "Leaderboards that feed the daily video",
+        "Static Astro landing, self-hosted on the homelab"
       ],
       "keywords": [
-        "TypeScript",
-        "React",
-        "Supabase",
-        "MCP"
+        "AI",
+        "Game dev",
+        "Astro",
+        "Web"
       ],
-      "startDate": "2026-02",
-      "url": "https://github.com/davide97g/bitcompass"
+      "startDate": "2026-12",
+      "type": "Challenge",
+      "url": "https://videogiochi.davideghiotto.it/"
+    },
+    {
+      "name": "Homelab",
+      "description": "A small data centre at home, run like production. A mini PC and a NAS on one tailnet, serving 13+ self-hosted services to the house and the web. GitOps all the way: push to main, GitHub Actions checks it, Dokploy ships it through a Cloudflare Tunnel.",
+      "highlights": [
+        "Media, photos (Immich), single sign-on, local LLMs (Ollama), DNS ad blocking and a JARVIS launcher on the TV",
+        "Prometheus, Grafana and Loki, plus a public 90-day status page on a Cloudflare Worker",
+        "No inbound ports open; automated backups with restore drills"
+      ],
+      "keywords": [
+        "Docker",
+        "Dokploy",
+        "Cloudflare",
+        "Grafana",
+        "Ollama"
+      ],
+      "type": "Infrastructure",
+      "url": "https://homelab.davideghiotto.it/"
+    },
+    {
+      "name": "Autocratico",
+      "description": "The private register for Italian bureaucracy. An always-on Claude Code agent files whatever arrives — Gmail, PEC, photos, Telegram messages, WhatsApp exports — updates the deadlines, opens the cases and pings you on Telegram. Every change it makes is a git commit you can undo.",
+      "highlights": [
+        "Headless agent that files each document in about a minute",
+        "No database: plain-text files on your own server, shown in an installable PWA",
+        "Open source under MIT"
+      ],
+      "keywords": [
+        "Claude Code",
+        "React 19",
+        "Hono",
+        "Python",
+        "PWA"
+      ],
+      "type": "AI product",
+      "url": "https://autocratico.it/"
+    },
+    {
+      "name": "keybordy MP",
+      "description": "An ESP32-S3 macropad that listens. Designed, 3D-printed and assembled by hand: 22 hot-swap keys, three knobs, an OLED that names each action, and a push-to-talk bar — speak, the Mac transcribes and answers, and keybordy says it back.",
+      "highlights": [
+        "Custom PCB in KiCad, assembled by JLCPCB; one-piece case printed on a Bambu Lab A1",
+        "Firmware in Arduino C++, over USB HID or Bluetooth LE",
+        "LEGO-style 3D assembly instructions generated with Claude Code"
+      ],
+      "keywords": [
+        "ESP32-S3",
+        "KiCad",
+        "C++",
+        "3D printing",
+        "three.js"
+      ],
+      "type": "Hardware",
+      "url": "https://keybordy.davideghiotto.it/"
+    },
+    {
+      "name": "duck/ui",
+      "description": "A dark-first, holographic design system. A shadcn-compatible component registry — sticker cards, holo buttons, HUD labels, prose — that this site and other projects install and own.",
+      "highlights": [
+        "Installed with npx shadcn add @duck/<name>, themed entirely through tokens",
+        "Replacing the Radix layer cut this site from 47 to 17 runtime dependencies"
+      ],
+      "keywords": [
+        "React",
+        "Tailwind v4",
+        "shadcn",
+        "Design tokens"
+      ],
+      "type": "Design system",
+      "url": "https://duckui.davideghiotto.it/"
     }
   ],
   "education": [

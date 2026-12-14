@@ -342,7 +342,10 @@ export default function Cv() {
                     <Reveal className="mt-10 grid gap-5 md:grid-cols-2" stagger={0.12}>
                       {cv.projects.map((p) => (
                         <StickerCard key={p.name} glass ticks className="h-full gap-0">
-                          <span className="hud">{formatPeriod(p.start, p.end, lang)}</span>
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="hud text-primary">{t(p.kind)}</span>
+                            <span className="hud">{formatPeriod(p.start, p.end, lang)}</span>
+                          </div>
                           <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight">
                             {p.name}
                           </h3>

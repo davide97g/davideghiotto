@@ -33,8 +33,11 @@ export interface CvExperience {
 
 export interface CvProject {
   name: string;
+  /** What sort of thing it is — community, hardware, infrastructure… */
+  kind: Localized;
   tagline: Localized;
-  start: YearMonth;
+  /** Omitted for long-running things with no meaningful start: shown as ongoing. */
+  start?: YearMonth;
   end?: YearMonth;
   summary: Localized;
   highlights: Localized<string[]>;
@@ -101,12 +104,12 @@ export const cv = {
       en: [
         "AI-assisted software development workflows, end to end",
         "Custom LLM integrations: chatbots and agent-based systems",
-        "MCP architecture — tools and servers agents can call",
+        "MCP architecture — tools and servers agents can call (Bitcompass)",
       ],
       it: [
         "Workflow di sviluppo software assistiti dall'AI, end to end",
         "Integrazioni LLM su misura: chatbot e sistemi ad agenti",
-        "Architettura MCP — tool e server che gli agenti possono usare",
+        "Architettura MCP — tool e server che gli agenti possono usare (Bitcompass)",
       ],
     } satisfies Localized<string[]>,
   },
@@ -191,54 +194,169 @@ export const cv = {
   ]),
   projects: list<CvProject>([
     {
-      name: "Sonarflow",
-      tagline: { en: "AI-enhanced code quality CLI", it: "CLI per la qualità del codice, potenziata dall'AI" },
-      start: "2025-10",
+      name: "YouTube & socials",
+      kind: { en: "Community", it: "Community" },
+      tagline: {
+        en: "Building real things with AI, in public",
+        it: "Costruire cose vere con l'AI, in pubblico",
+      },
       summary: {
-        en: "Extended an open-source SonarQube CLI with AI-assisted issue resolution.",
-        it: "Ha esteso una CLI open-source per SonarQube con la risoluzione degli issue assistita dall'AI.",
+        en: "An Italian channel on building with AI agents — live builds, custom hardware, games and tooling — cut into long-form notes on this site and into shorts and carousels on Instagram.",
+        it: "Un canale italiano su come si costruisce con gli agenti AI — build in diretta, hardware custom, giochi e tooling — ripreso in note lunghe su questo sito e in short e caroselli su Instagram.",
       },
       highlights: {
         en: [
-          "Automated issue fetching and analysis from SonarQube / SonarCloud",
-          "AI-driven fix suggestions, integrated into developer workflows",
-          "Distributed as an npm package for DevOps integration",
+          "50+ videos and live streams, from Claude Code workflows to a macropad that talks back",
+          "A journal of notes that quote the streams by timestamp",
+          "Instagram as @ai_quack, plus an open-source workshop at dacoder.it",
         ],
         it: [
-          "Recupero e analisi automatica degli issue da SonarQube / SonarCloud",
-          "Suggerimenti di fix generati dall'AI, integrati nei workflow degli sviluppatori",
-          "Distribuita come pacchetto npm per l'integrazione DevOps",
+          "Oltre 50 video e dirette, dai workflow con Claude Code a una macropad che risponde",
+          "Un journal di note che citano le dirette al secondo",
+          "Instagram come @ai_quack, più un laboratorio open-source su dacoder.it",
         ],
       },
-      tags: ["Node.js", "TypeScript", "SonarQube", "LLM"],
+      tags: ["YouTube", "Live streaming", "Instagram", "Writing"],
       links: [
-        { label: "sonarflow.dev", url: "https://www.sonarflow.dev/" },
-        { label: "GitHub", url: "https://github.com/davide97g/sonarflow" },
-        { label: "npm", url: "https://www.npmjs.com/package/sonarflow" },
+        { label: "YouTube", url: "https://www.youtube.com/channel/UCp-6Cv5ksm2mY-xLJqvLVKw" },
+        { label: "Instagram", url: "https://www.instagram.com/ai_quack/" },
+        { label: "dacoder.it", url: "https://dacoder.it" },
       ],
     },
     {
-      name: "Bitcompass",
-      tagline: { en: "Modular web architecture toolkit", it: "Toolkit per architetture web modulari" },
-      start: "2026-02",
+      name: "Videogiochi",
+      kind: { en: "Challenge", it: "Sfida" },
+      tagline: {
+        en: "31 childhood games, rebuilt with AI, one a day",
+        it: "31 giochi dell'infanzia, rifatti con l'AI, uno al giorno",
+      },
+      start: "2026-12",
       summary: {
-        en: "A reusable toolkit for bootstrapping scalable web applications with a standardized architecture and developer tooling.",
-        it: "Un toolkit riutilizzabile per avviare applicazioni web scalabili con un'architettura e un tooling standardizzati.",
+        en: "A December advent calendar: every day a door opens on a game from my childhood, rebuilt with AI and playable in the browser. Whoever sets the high score ends up in the next day's video.",
+        it: "Un calendario dell'avvento di dicembre: ogni giorno si apre una casella con un gioco della mia infanzia, rifatto con l'AI e giocabile nel browser. Chi fa il record finisce nel video del giorno dopo.",
       },
       highlights: {
         en: [
-          "Modular frontend structure with TypeScript and a modern build setup",
-          "Supabase integrated for auth and backend services",
-          "Built to speed up project setup and enforce code quality across teams",
+          "A new playable web game shipped every day for 31 days",
+          "Leaderboards that feed the daily video",
+          "Static Astro landing, self-hosted on the homelab",
         ],
         it: [
-          "Struttura frontend modulare con TypeScript e una build moderna",
-          "Supabase integrato per autenticazione e servizi backend",
-          "Pensato per accelerare l'avvio dei progetti e garantire la qualità del codice tra i team",
+          "Un nuovo gioco web giocabile pubblicato ogni giorno per 31 giorni",
+          "Classifiche che alimentano il video del giorno",
+          "Landing statica in Astro, self-hosted sull'homelab",
         ],
       },
-      tags: ["TypeScript", "React", "Supabase", "MCP"],
-      links: [{ label: "GitHub", url: "https://github.com/davide97g/bitcompass" }],
+      tags: ["AI", "Game dev", "Astro", "Web"],
+      links: [{ label: "videogiochi.davideghiotto.it", url: "https://videogiochi.davideghiotto.it/" }],
+    },
+    {
+      name: "Homelab",
+      kind: { en: "Infrastructure", it: "Infrastruttura" },
+      tagline: {
+        en: "A small data centre at home, run like production",
+        it: "Un piccolo data centre in casa, gestito come la produzione",
+      },
+      summary: {
+        en: "A mini PC and a NAS on one tailnet, serving 13+ self-hosted services to the house and the web. GitOps all the way: push to main, GitHub Actions checks it, Dokploy ships it through a Cloudflare Tunnel.",
+        it: "Un mini PC e un NAS sulla stessa tailnet, che servono oltre 13 servizi self-hosted alla casa e al web. GitOps fino in fondo: push su main, GitHub Actions verifica, Dokploy rilascia attraverso un tunnel Cloudflare.",
+      },
+      highlights: {
+        en: [
+          "Media, photos (Immich), single sign-on, local LLMs (Ollama), DNS ad blocking and a JARVIS launcher on the TV",
+          "Prometheus, Grafana and Loki, plus a public 90-day status page on a Cloudflare Worker",
+          "No inbound ports open; automated backups with restore drills",
+        ],
+        it: [
+          "Media, foto (Immich), single sign-on, LLM locali (Ollama), blocco pubblicità via DNS e un launcher JARVIS sulla TV",
+          "Prometheus, Grafana e Loki, più una status page pubblica a 90 giorni su un Cloudflare Worker",
+          "Nessuna porta in ingresso aperta; backup automatici con prove di ripristino",
+        ],
+      },
+      tags: ["Docker", "Dokploy", "Cloudflare", "Grafana", "Ollama"],
+      links: [
+        { label: "homelab.davideghiotto.it", url: "https://homelab.davideghiotto.it/" },
+        { label: "status", url: "https://status.davideghiotto.it/" },
+      ],
+    },
+    {
+      name: "Autocratico",
+      kind: { en: "AI product", it: "Prodotto AI" },
+      tagline: {
+        en: "The private register for Italian bureaucracy",
+        it: "Il registro privato della burocrazia italiana",
+      },
+      summary: {
+        en: "An always-on Claude Code agent files whatever arrives — Gmail, PEC, photos, Telegram messages, WhatsApp exports — updates the deadlines, opens the cases and pings you on Telegram. Every change it makes is a git commit you can undo.",
+        it: "Un agente Claude Code sempre acceso archivia tutto quello che arriva — Gmail, PEC, foto, messaggi Telegram, export di WhatsApp — aggiorna le scadenze, apre le pratiche e ti avvisa su Telegram. Ogni modifica è un commit git che puoi annullare.",
+      },
+      highlights: {
+        en: [
+          "Headless agent that files each document in about a minute",
+          "No database: plain-text files on your own server, shown in an installable PWA",
+          "Open source under MIT",
+        ],
+        it: [
+          "Agente headless che archivia ogni documento in circa un minuto",
+          "Nessun database: file di testo sul tuo server, mostrati in una PWA installabile",
+          "Open source con licenza MIT",
+        ],
+      },
+      tags: ["Claude Code", "React 19", "Hono", "Python", "PWA"],
+      links: [
+        { label: "autocratico.it", url: "https://autocratico.it/" },
+        { label: "GitHub", url: "https://github.com/davide97g/autocratico" },
+      ],
+    },
+    {
+      name: "keybordy MP",
+      kind: { en: "Hardware", it: "Hardware" },
+      tagline: { en: "An ESP32-S3 macropad that listens", it: "Una macropad ESP32-S3 che ti ascolta" },
+      summary: {
+        en: "Designed, 3D-printed and assembled by hand: 22 hot-swap keys, three knobs, an OLED that names each action, and a push-to-talk bar — speak, the Mac transcribes and answers, and keybordy says it back.",
+        it: "Progettata, stampata in 3D e montata a mano: 22 switch hot-swap, tre manopole, un OLED che dice cosa fa ogni tasto e una barra push-to-talk — parli, il Mac trascrive e risponde, e keybordy lo dice ad alta voce.",
+      },
+      highlights: {
+        en: [
+          "Custom PCB in KiCad, assembled by JLCPCB; one-piece case printed on a Bambu Lab A1",
+          "Firmware in Arduino C++, over USB HID or Bluetooth LE",
+          "LEGO-style 3D assembly instructions generated with Claude Code",
+        ],
+        it: [
+          "PCB custom in KiCad, assemblato da JLCPCB; case in un pezzo stampato su una Bambu Lab A1",
+          "Firmware in Arduino C++, via USB HID o Bluetooth LE",
+          "Istruzioni di montaggio 3D in stile LEGO generate con Claude Code",
+        ],
+      },
+      tags: ["ESP32-S3", "KiCad", "C++", "3D printing", "three.js"],
+      links: [
+        { label: "keybordy.davideghiotto.it", url: "https://keybordy.davideghiotto.it/" },
+        { label: "GitHub", url: "https://github.com/davide97g/keybordy" },
+      ],
+    },
+    {
+      name: "duck/ui",
+      kind: { en: "Design system", it: "Design system" },
+      tagline: {
+        en: "A dark-first, holographic design system",
+        it: "Un design system dark-first e olografico",
+      },
+      summary: {
+        en: "A shadcn-compatible component registry — sticker cards, holo buttons, HUD labels, prose — that this site and other projects install and own.",
+        it: "Un registry di componenti compatibile con shadcn — sticker card, bottoni olografici, label HUD, prosa — che questo sito e altri progetti installano e possiedono.",
+      },
+      highlights: {
+        en: [
+          "Installed with npx shadcn add @duck/<name>, themed entirely through tokens",
+          "Replacing the Radix layer cut this site from 47 to 17 runtime dependencies",
+        ],
+        it: [
+          "Si installa con npx shadcn add @duck/<nome>, temi interamente a token",
+          "Sostituire lo strato Radix ha portato questo sito da 47 a 17 dipendenze runtime",
+        ],
+      },
+      tags: ["React", "Tailwind v4", "shadcn", "Design tokens"],
+      links: [{ label: "duckui.davideghiotto.it", url: "https://duckui.davideghiotto.it/" }],
     },
   ]),
   skills: list<CvSkillGroup>([
@@ -306,6 +424,7 @@ export const cvUi = {
   docTitle: { en: "Curriculum Vitae", it: "Curriculum Vitae" },
   updated: { en: "Updated", it: "Aggiornato" },
   present: { en: "present", it: "oggi" },
+  ongoing: { en: "Ongoing", it: "In corso" },
   now: { en: "Now", it: "Ora" },
   download: { en: "Download PDF", it: "Scarica PDF" },
   downloadOther: { en: "Italian version", it: "Versione inglese" },
@@ -332,7 +451,7 @@ export const cvUi = {
     profile: { en: "Profile", it: "Profilo" },
     ai: { en: "AI-native engineer", it: "Ingegnere AI-native" },
     experience: { en: "Experience", it: "Esperienza" },
-    projects: { en: "Personal projects", it: "Progetti personali" },
+    projects: { en: "Side projects & community", it: "Progetti personali & community" },
     skills: { en: "Technical skills", it: "Competenze tecniche" },
     education: { en: "Education", it: "Formazione" },
     languages: { en: "Languages", it: "Lingue" },
@@ -391,8 +510,10 @@ export const formatMonth = (ym: string, lang: LangId) => {
     .replace(".", "");
 };
 
-export const formatPeriod = (start: string, end: string | undefined, lang: LangId) =>
-  `${formatMonth(start, lang)} – ${end ? formatMonth(end, lang) : cvUi.present[lang]}`;
+export const formatPeriod = (start: string | undefined, end: string | undefined, lang: LangId) =>
+  start
+    ? `${formatMonth(start, lang)} – ${end ? formatMonth(end, lang) : cvUi.present[lang]}`
+    : cvUi.ongoing[lang];
 
 export const pdfPath = (lang: LangId) => `/cv/Davide-Ghiotto-CV-${lang.toUpperCase()}.pdf`;
 export const markdownPath = (lang: LangId) => (lang === "en" ? "/cv.md" : `/cv.${lang}.md`);
@@ -431,6 +552,7 @@ export function cvMarkdown(lang: LangId): string {
   out.push(`## ${s.projects[lang]}`, "");
   for (const p of cv.projects) {
     out.push(`### ${p.name} — ${p.tagline[lang]}`);
+    out.push(`_${p.kind[lang]}_`);
     out.push(`${formatPeriod(p.start, p.end, lang)}`, "");
     out.push(p.summary[lang], "");
     out.push(...p.highlights[lang].map((h) => `- ${h}`));
@@ -487,7 +609,8 @@ export function cvJsonResume() {
       description: `${p.tagline[lang]}. ${p.summary[lang]}`,
       highlights: p.highlights[lang],
       keywords: p.tags,
-      startDate: p.start,
+      ...(p.start ? { startDate: p.start } : {}),
+      type: p.kind[lang],
       url: p.links[0].url,
     })),
     education: cv.education.map((e) => ({
