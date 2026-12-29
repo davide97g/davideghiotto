@@ -1,6 +1,17 @@
 {
-    "rewrites": [
-      { "source": "/(.*)", "destination": "/index.html" }
-    ]
-  }
-  
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/:page(cv|ral|privacy|cookies)",
+      "has": [{ "type": "query", "key": "lang", "value": "it" }],
+      "destination": "/prerender/it/:page.html"
+    },
+    { "source": "/:page(cv|ral|privacy|cookies)", "destination": "/prerender/en/:page.html" },
+    {
+      "source": "/journal/:slug",
+      "has": [{ "type": "query", "key": "lang", "value": "it" }],
+      "destination": "/prerender/it/journal/:slug.html"
+    },
+    { "source": "/journal/:slug", "destination": "/prerender/en/journal/:slug.html" }
+  ]
+}

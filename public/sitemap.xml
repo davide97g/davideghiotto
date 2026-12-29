@@ -8,7 +8,7 @@
     <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/" />
     <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/?lang=it" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/" />
   </url>
@@ -17,7 +17,7 @@
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/ral?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/ral" />
     <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/ral?lang=it" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/ral" />
   </url>
@@ -26,7 +26,7 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/cv?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/cv" />
     <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/cv?lang=it" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/cv" />
   </url>
@@ -35,7 +35,7 @@
     <lastmod>2026-07-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/privacy?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/privacy" />
     <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/privacy?lang=it" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/privacy" />
   </url>
@@ -44,7 +44,7 @@
     <lastmod>2026-07-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/cookies?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/cookies" />
     <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/cookies?lang=it" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/cookies" />
   </url>
@@ -53,7 +53,7 @@
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/stop-reading-code?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/stop-reading-code" />
     <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/journal/stop-reading-code?lang=it" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/journal/stop-reading-code" />
   </url>
@@ -62,7 +62,7 @@
     <lastmod>2026-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/ral-in-chiaro?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/ral-in-chiaro" />
     <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/journal/ral-in-chiaro?lang=it" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/journal/ral-in-chiaro" />
   </url>
@@ -71,7 +71,7 @@
     <lastmod>2026-07-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/ho-staccato-tutto?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/ho-staccato-tutto" />
     <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/journal/ho-staccato-tutto?lang=it" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/journal/ho-staccato-tutto" />
   </url>
@@ -80,7 +80,7 @@
     <lastmod>2026-07-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/il-costo-non-e-il-prezzo-del-token?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/il-costo-non-e-il-prezzo-del-token" />
     <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/journal/il-costo-non-e-il-prezzo-del-token?lang=it" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/journal/il-costo-non-e-il-prezzo-del-token" />
   </url>
@@ -89,7 +89,7 @@
     <lastmod>2026-07-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/orchestratore-non-scrive-codice?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/orchestratore-non-scrive-codice" />
     <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/journal/orchestratore-non-scrive-codice?lang=it" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/journal/orchestratore-non-scrive-codice" />
   </url>
@@ -98,7 +98,7 @@
     <lastmod>2026-07-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/riusare-batte-rigenerare?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/riusare-batte-rigenerare" />
     <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/journal/riusare-batte-rigenerare?lang=it" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/journal/riusare-batte-rigenerare" />
   </url>
@@ -107,7 +107,7 @@
     <lastmod>2026-07-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/ho-smesso-di-scrivere-codice?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/journal/ho-smesso-di-scrivere-codice" />
     <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/journal/ho-smesso-di-scrivere-codice?lang=it" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/journal/ho-smesso-di-scrivere-codice" />
   </url>

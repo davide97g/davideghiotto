@@ -20,8 +20,12 @@ const challengeDay = () => {
   return d > 31 ? 32 : d;
 };
 
-/** Big banner right under the hero: the December games challenge. */
+/** Big banner right under the hero: the December games challenge. Gone once December ends. */
 export default function GamesChallenge() {
+  return challengeDay() > 31 ? null : <ChallengeBanner />;
+}
+
+function ChallengeBanner() {
   const { t } = useLanguage();
   const copy = ui.games;
   const ref = useRef<HTMLElement>(null);
@@ -102,7 +106,7 @@ function GamesWidget({ show }: { show: boolean }) {
   });
   if (hidden) return null;
   const day = challengeDay();
-  const label = day === 0 ? t(copy.widgetSoon) : day > 31 ? t(copy.widgetDone) : t(copy.widgetDay).replace("{n}", String(day));
+  const label = day === 0 ? t(copy.widgetSoon) : t(copy.widgetDay).replace("{n}", String(day));
   return (
     <div className="games-widget" data-show={show ? "true" : "false"}>
       <a href={GAMES_URL} target="_blank" rel="noopener" onClick={() => trackOutbound("videogiochi", GAMES_URL)} className="games-widget__link">

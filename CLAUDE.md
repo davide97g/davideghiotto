@@ -277,7 +277,8 @@ Two systems carry the rest: **the scroll choreography** and **the bilingual copy
 - **`.duck-prose table` sets `display: block; overflow-x: auto` and must keep doing so.** The duck
   rule puts the scroll on a `.duck-prose-scroll` wrapper, and markdown emits a bare `<table>` with
   nothing to hang that class on — without the override a wide table widens the whole page.
-- Adding a note: two markdown files (`.en.md` and `.it.md`) plus one `journalPosts` entry.
+- Adding a note: two markdown files (`.en.md` and `.it.md`) plus one `journalPosts` entry, then `bun run og`
+  for its share cards.
   `src/data/journal.test.ts` fails if a language file is missing or thin, if a `[TK` marker survives,
   or if any `@ HH:MM:SS](…&t=Ns)` deep link disagrees with its label — the notes quote the streams by
   timestamp, so a mislabelled link silently misattributes a quote. `src/pages/JournalPost.test.tsx`
@@ -416,5 +417,20 @@ Two systems carry the rest: **the scroll choreography** and **the bilingual copy
 
 ### Deployment
 
-`vercel.json` is an SPA fallback (`/(.*) → /index.html`). The `lovable-tagger` Vite plugin only
+There is **no SPA catch-all**. `bun run build` ends with `scripts/prerender.ts` (vite-node), which
+writes the built shell once per page and language to `dist/prerender/<lang>/`, each with its own
+title, description, canonical, share card and JSON-LD, plus the page text in a `<noscript>` for
+crawlers that run no JavaScript. `vercel.json` rewrites the public URLs to those files (`?lang=it`
+picks the Italian one) and anything else gets `dist/404.html` with a real 404 status. `/` is always
+the English head, because Vercel serves `index.html` before it reads the rewrites.
+
+- `src/lib/pageMeta.ts` is the one list of public pages. **A new route needs an entry there and a
+  rewrite in `vercel.json`**, or it 404s in production while working in dev;
+  `src/lib/pageMeta.test.ts` checks the list against the rewrites and the sitemap.
+- English is the canonical bare URL, Italian is `?lang=it`; the sitemap follows the same rule.
+- Share cards are `public/og/<card>.<lang>.jpg`, drawn by `bun run og` (headless Chrome + `sips`,
+  macOS only) and committed. **Run it after adding a note or changing a title.** The test only
+  catches a missing card, not a stale one.
+
+The `lovable-tagger` Vite plugin only
 runs in development mode (filtered out in `vite.config.ts` for production builds).

@@ -202,7 +202,6 @@ export const ui = {
     },
     widgetSoon: { en: "Games challenge · from 1 Dec", it: "Sfida videogiochi · dal 1 dic" },
     widgetDay: { en: "Games challenge · day {n}/31", it: "Sfida videogiochi · giorno {n}/31" },
-    widgetDone: { en: "Games challenge · all 31 games", it: "Sfida videogiochi · tutti i 31 giochi" },
     dismiss: { en: "Hide", it: "Nascondi" },
   },
   channel: {

@@ -9,7 +9,8 @@
  * `npm run build`; `src/data/sitemap.test.ts` fails if the committed file is stale.
  *
  * Language is a `?lang=` query param rather than a path, so each page has one
- * canonical `<loc>` plus `hreflang` alternates pointing at the two variants.
+ * canonical `<loc>` plus `hreflang` alternates: English is the bare path, Italian
+ * is `?lang=it`, matching the canonicals in `src/lib/pageMeta.ts`.
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -39,7 +40,7 @@ const alternates = (path) =>
   [
     ...LANGS.map(
       (lang) =>
-        `    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE}${path}?lang=${lang}" />`
+        `    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE}${path}${lang === "en" ? "" : `?lang=${lang}`}" />`
     ),
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${path}" />`,
   ].join("\n");
