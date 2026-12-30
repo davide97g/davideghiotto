@@ -11,8 +11,14 @@ export interface ProjectShot {
   alt: Localized;
 }
 
+/** What the home filter groups by. */
+export type ProjectArea = "ai" | "web" | "hardware";
+
 export interface Project {
   title: string;
+  areas: ProjectArea[];
+  /** The one line the home shows; `description` feeds the crawler copy and me.txt. */
+  blurb: Localized;
   description: Localized;
   tags: string[];
   year: string;
@@ -45,6 +51,8 @@ export interface FeaturedProjectEntry {
   repo: string;
   /** Its own accent, swapped in for `--primary` inside the card. A complete colour. */
   brand: string;
+  areas: ProjectArea[];
+  blurb: Localized;
   tagline: Localized;
   description: Localized;
   meta: ProjectMeta[];
@@ -62,11 +70,6 @@ export interface Experience {
   description: Localized;
 }
 
-export interface StackGroup {
-  name: Localized;
-  items: string[];
-}
-
 export const bio = {
   name: "Davide Ghiotto",
   role: {
@@ -80,7 +83,7 @@ export const bio = {
   github: "davide97g",
   instagram: "ai_quack",
   workshop: "https://dacoder.it",
-  /** The design system this site wears — credited in the footer. */
+  /** The design system I built; me.txt links it. */
   duckUi: "https://duckui.davideghiotto.it/",
 };
 
@@ -95,10 +98,9 @@ export interface Social {
 }
 
 /**
- * The places worth following, in the order every rail renders them.
+ * The places worth following, in render order.
  *
- * Single source of truth for the links: the left rail, the nav drawer, the hero
- * row and `journalPlatforms` in `src/data/journal.ts` all read this list, so a
+ * Single source of truth for the links: the footer and `journalPlatforms` in `src/data/journal.ts` all read this list, so a
  * changed handle only has to be changed here.
  */
 export const socials: Social[] = [
@@ -137,15 +139,23 @@ export const socials: Social[] = [
 /** Every piece of chrome and copy the layout needs, in both languages. */
 export const ui = {
   nav: {
-    channel: { en: "Channel", it: "Canale" },
-    cv: { en: "CV — download", it: "CV — scarica" },
-    work: { en: "Work", it: "Progetti" },
-    prints: { en: "3D", it: "3D" },
-    journal: { en: "Journal", it: "Diario" },
-    stack: { en: "Stack", it: "Stack" },
-    path: { en: "Trajectory", it: "Percorso" },
-    profile: { en: "Profile", it: "Profilo" },
+    label: { en: "Main", it: "Principale" },
+    work: { en: "Projects", it: "Progetti" },
+    channel: { en: "Videos", it: "Video" },
+    journal: { en: "Notes", it: "Note" },
     contact: { en: "Contact", it: "Contatti" },
+  },
+  now: {
+    bench: { en: "On the bench", it: "Sul banco" },
+    video: { en: "Latest video", it: "Ultimo video" },
+    note: { en: "Latest note", it: "Ultima nota" },
+  },
+  notFound: {
+    lead: { en: "This page does not exist.", it: "Questa pagina non esiste." },
+    home: { en: "Back to home", it: "Torna alla home" },
+  },
+  contact: {
+    title: { en: "Let's talk.", it: "Parliamone." },
   },
   hero: {
     eyebrow: {
@@ -161,101 +171,45 @@ export const ui = {
       en: "Five years shipping enterprise platforms. Now wiring LLM systems and agent architectures into production — and streaming the whole build on YouTube.",
       it: "Cinque anni a costruire piattaforme enterprise. Oggi porto sistemi LLM e architetture ad agenti in produzione — e trasmetto tutto il processo su YouTube.",
     },
-    ctaPrimary: { en: "See the work", it: "Guarda i progetti" },
-    ctaSecondary: { en: "Watch the builds", it: "Guarda le live" },
-    scrollCue: { en: "Scroll", it: "Scorri" },
-  },
-  covers: {
-    label: { en: "Manifesto", it: "Manifesto" },
-    /** The headline before the struck word, one masked line per entry. */
-    lines: {
-      en: ["Ship it", "before it's"],
-      it: ["Rilascialo", "prima che sia"],
+    /** The hero paragraph; `lead` is the longer one search engines get. */
+    short: {
+      en: "Five years of enterprise platforms. Now I put LLMs and agents into production, and stream all of it on YouTube.",
+      it: "Cinque anni di piattaforme enterprise. Oggi porto LLM e agenti in produzione, e trasmetto tutto su YouTube.",
     },
-    /** Crossed out on scroll, then stamped over with `stamp`. */
-    struck: { en: "perfect.", it: "perfetto." },
-    stamp: { en: "Shipped.", it: "Fatto." },
+    portraitAlt: {
+      en: "Davide wearing headphones, hands joined, looking into the camera",
+      it: "Davide con le cuffie, mani giunte, guarda in camera",
+    },
+    ctaPrimary: { en: "See the projects", it: "Guarda i progetti" },
+    ctaSecondary: { en: "Write to me", it: "Scrivimi" },
+  },
+  manifesto: {
+    title: { en: "Ship it before it's perfect.", it: "Rilascialo prima che sia perfetto." },
     rules: {
       en: ["Perfect never shows up.", "Ship today, fix tomorrow.", "Done beats perfect. Always."],
       it: ["Il perfetto non arriva mai.", "Rilascia oggi, sistema domani.", "Fatto batte perfetto. Sempre."],
     },
-    cover: { en: "Cover", it: "Copertina" },
-    issue: { en: "Issue 10 · 2026", it: "Numero 10 · 2026" },
-    hint: { en: "Tap a cover to open it", it: "Tocca una copertina per aprirla" },
-    close: { en: "Close", it: "Chiudi" },
-  },
-  games: {
-    label: { en: "December challenge", it: "Sfida di dicembre" },
-    title: {
-      en: "One game from my childhood a day, until New Year's Eve.",
-      it: "Un videogioco della mia infanzia al giorno, fino a capodanno.",
-    },
-    lead: {
-      en: "From 1 to 31 December an advent calendar opens one door a day, and behind it is a game rebuilt with AI, playable in the browser. Whoever sets the high score ends up in the next day's video.",
-      it: "Dal 1 al 31 dicembre un calendario dell'avvento apre una casella al giorno, e dentro c'è un gioco rifatto con l'AI, da giocare nel browser. Chi fa il record finisce nel video del giorno dopo.",
-    },
-    cta: { en: "Open the calendar", it: "Apri il calendario" },
-    first: { en: "Day 1: La Torre dell'Hype", it: "Giorno 1: La Torre dell'Hype" },
-    imageAlt: {
-      en: "La Torre dell'Hype, pixel-art cover: Davide flipping upside down over neon platforms",
-      it: "La Torre dell'Hype, copertina in pixel art: Davide a testa in giù sopra piattaforme al neon",
-    },
-    widgetSoon: { en: "Games challenge · from 1 Dec", it: "Sfida videogiochi · dal 1 dic" },
-    widgetDay: { en: "Games challenge · day {n}/31", it: "Sfida videogiochi · giorno {n}/31" },
-    dismiss: { en: "Hide", it: "Nascondi" },
   },
   channel: {
-    label: { en: "Channel", it: "Canale" },
-    title: {
-      en: "I build on camera, weekly.",
-      it: "Costruisco in diretta, ogni settimana.",
-    },
-    lead: {
-      en: "Live coding, agent workflows and honest model comparisons — no hype, and no editing that fakes the rhythm of real development.",
-      it: "Live coding, workflow con agenti e confronti onesti tra modelli — senza hype e senza tagli che falsano i ritmi dello sviluppo reale.",
-    },
-    cta: { en: "Subscribe on YouTube", it: "Iscriviti su YouTube" },
-    stats: {
-      subscribers: { en: "Subscribers", it: "Iscritti" },
-      videos: { en: "Videos", it: "Video" },
-      cadence: { en: "Cadence", it: "Frequenza" },
-      cadenceValue: { en: "Weekly live", it: "Live ogni settimana" },
-    },
-    latest: { en: "Latest uploads", it: "Ultimi video" },
+    all: { en: "All on YouTube", it: "Tutti su YouTube" },
   },
   work: {
-    label: { en: "Work", it: "Progetti" },
-    title: { en: "What I ship.", it: "Quello che costruisco." },
-    lead: {
-      en: "Open-source tools and platforms, mostly built in the open.",
-      it: "Tool e piattaforme open-source, quasi sempre costruiti in pubblico.",
+    filter: { en: "Filter the projects", it: "Filtra i progetti" },
+    filters: {
+      all: { en: "All", it: "Tutti" },
+      ai: { en: "AI", it: "AI" },
+      web: { en: "Web", it: "Web" },
+      hardware: { en: "Hardware", it: "Hardware" },
     },
-    featuredLabel: { en: "Building now", it: "In sviluppo" },
-    featuresLabel: { en: "Inside", it: "Cosa contiene" },
-    stackLabel: { en: "Built with", it: "Costruito con" },
-    /** Followed by the project name: "Open Autocratico". */
-    visit: { en: "Open", it: "Apri" },
-    trailer: { en: "Watch the trailer", it: "Guarda il trailer" },
-    alsoWatch: { en: "Also on YouTube", it: "Anche su YouTube" },
-    source: { en: "Source", it: "Codice" },
-    others: { en: "Also shipping", it: "Altri progetti" },
-    preview: { en: "Preview", it: "Anteprima" },
+    trailer: { en: "Trailer", it: "Trailer" },
+    source: { en: "Code", it: "Codice" },
+    soon: { en: "In progress", it: "In sviluppo" },
   },
   journal: {
-    label: { en: "Journal", it: "Diario" },
-    title: { en: "Thinking out loud.", it: "Pensieri ad alta voce." },
-    lead: {
-      en: "A working diary: what agents got right, what they broke, and the calls I'd make differently. Written in the open, posted where the conversation already is.",
-      it: "Un diario di lavoro: cosa hanno azzeccato gli agenti, cosa hanno rotto e le scelte che rifarei diversamente. Scritto in pubblico e pubblicato dove la conversazione è già in corso.",
-    },
+    label: { en: "Notes", it: "Note" },
+    tagline: { en: "What I learn while building", it: "Quello che imparo costruendo" },
     latest: { en: "Latest notes", it: "Ultime note" },
-    empty: {
-      en: "First note is being written. New entries land here as soon as they go live.",
-      it: "La prima nota è in scrittura. Le prossime compaiono qui appena pubblicate.",
-    },
-    platforms: { en: "Where I post", it: "Dove pubblico" },
     readOn: { en: "Read on", it: "Leggi su" },
-    read: { en: "Read the note", it: "Leggi la nota" },
     back: { en: "All notes", it: "Tutte le note" },
     minutes: { en: "min read", it: "min di lettura" },
     watch: { en: "Watch the source live", it: "Guarda la live sorgente" },
@@ -263,6 +217,11 @@ export const ui = {
   },
   prints: {
     label: { en: "3D prints", it: "Stampa 3D" },
+    blurb: {
+      en: "Parts designed in code, to turn around in the browser.",
+      it: "Pezzi disegnati in codice, da girare nel browser.",
+    },
+    live: { en: "Live from GitHub", it: "Live da GitHub" },
     title: { en: "Designed in code, printed in PLA.", it: "Disegnati in codice, stampati in PLA." },
     lead: {
       en: "Parametric CAD, sliced for a Bambu Lab A1 and printed at home. Every model here is read live from its GitHub repo: push a new STL and it shows up.",
@@ -300,41 +259,10 @@ export const ui = {
     },
     emptyAction: { en: "Browse the repos", it: "Sfoglia i repo" },
   },
-  stack: {
-    label: { en: "Stack", it: "Stack" },
-    title: { en: "The toolkit.", it: "Il toolkit." },
-    lead: {
-      en: "What I reach for, grouped by where it sits in the system.",
-      it: "Cosa uso, raggruppato per posizione nel sistema.",
-    },
-    nextLabel: { en: "Next", it: "Prossimo" },
-    nextValue: {
-      en: "Whatever the next live needs.",
-      it: "Quello che serve alla prossima live.",
-    },
-  },
-  path: {
-    label: { en: "Trajectory", it: "Percorso" },
-    title: { en: "Where I've been.", it: "Da dove vengo." },
-    current: { en: "Current", it: "Attuale" },
-  },
-  profile: {
-    label: { en: "Profile", it: "Profilo" },
-    title: { en: "The short version.", it: "La versione breve." },
-    principles: { en: "How I work", it: "Come lavoro" },
-    cv: { en: "Full CV — read or download", it: "CV completo — leggi o scarica" },
-  },
   footer: {
-    built: {
-      en: "Built with React, GSAP and a lot of agents.",
-      it: "Costruito con React, GSAP e un sacco di agenti.",
-    },
-    rights: { en: "All rights reserved.", it: "Tutti i diritti riservati." },
-    workshop: { en: "Open-source workshop", it: "Laboratorio open-source" },
     privacy: { en: "Privacy", it: "Privacy" },
     cookies: { en: "Cookies", it: "Cookie" },
     manageCookies: { en: "Manage cookies", it: "Gestisci i cookie" },
-    duckUi: { en: "Made with", it: "Realizzato con" },
   },
   cookies: {
     bannerTitle: { en: "Cookies on this site", it: "Cookie su questo sito" },
@@ -373,12 +301,6 @@ export const ui = {
   },
   lang: {
     label: { en: "Language", it: "Lingua" },
-  },
-  social: {
-    /** Vertical label on the left rail, and the accessible name of every set. */
-    label: { en: "Elsewhere", it: "Altrove" },
-    /** The Instagram-style badge beside the hero links and on the journal rail. */
-    follow: { en: "Follow", it: "Segui" },
   },
   ral: {
     label: { en: "Compensation", it: "Compenso" },
@@ -539,11 +461,6 @@ export const ui = {
   },
 };
 
-export const summary: Localized = {
-  en: "Full-stack engineer and frontend lead with 5+ years building scalable enterprise platforms. I integrate LLM systems, agent architectures and AI-driven workflows into production software, across micro-frontend architectures and high-availability backends. Currently leading a team of 5 engineers delivering modular React applications for a large-scale booking system.",
-  it: "Full-stack engineer e frontend lead con più di 5 anni di esperienza su piattaforme enterprise scalabili. Integro sistemi LLM, architetture ad agenti e workflow guidati dall'AI nel software in produzione, tra architetture micro-frontend e backend ad alta disponibilità. Attualmente guido un team di 5 sviluppatori su applicazioni React modulari per un sistema di booking su larga scala.",
-};
-
 export const principles: Localized<string[]> = {
   en: [
     "Performance and architectural clarity over cleverness",
@@ -560,37 +477,27 @@ export const principles: Localized<string[]> = {
 };
 
 /** Marquee terms — proper nouns, identical in both languages. */
-export const marqueeTerms = [
-  "Claude Code",
-  "Agents",
-  "Codex",
-  "Micro-frontends",
-  "React",
-  "TypeScript",
-  "Vibecoding",
-  "Bun",
-  "LLM Systems",
-  "Next.js",
-  "Live Coding",
-  "Build in Public",
-];
-
-/**
- * The magazine cover dealt in the manifesto opener. The Italian poster that
- * used to sit beside it is the home page backdrop now, so it is not dealt.
- * Encoded from the master in `drafts/covers/` (frame cropped, 48px a side) to
- * `public/cover-<id>-{640,1200}.avif` plus a `-900.jpg` fallback.
- */
-export const cover = {
-  id: "commit-en",
-  lang: "en" as LangId,
-  src: "/cover-commit-en",
-  title: { en: "The Daily Commit", it: "The Daily Commit" },
-  alt: {
-    en: "Magazine cover 'The Daily Commit': Davide holding a newspaper headlined 'Shipped.' while pages fly around him.",
-    it: "Copertina di rivista 'The Daily Commit': Davide regge un giornale con il titolo 'Shipped.' mentre le pagine volano intorno a lui.",
+/** The two posters in the manifesto band, encoded from the masters in `drafts/covers/`. */
+export const covers = [
+  {
+    id: "rilascialo-it",
+    avif: "/cover-rilascialo-it-640.avif 640w, /cover-rilascialo-it-900.avif 900w",
+    fallback: "/cover-rilascialo-it-900.jpg",
+    alt: {
+      en: "Poster: Davide on a chair, laptop on his lap, over the words 'Ship it before it's perfect' in Italian.",
+      it: "Poster: Davide su una sedia, portatile sulle gambe, con la scritta 'Rilascialo prima che sia perfetto'.",
+    },
   },
-};
+  {
+    id: "commit-en",
+    avif: "/cover-commit-en-640.avif",
+    fallback: "/cover-commit-en-900.jpg",
+    alt: {
+      en: "Magazine cover 'The Daily Commit': Davide holding a newspaper headlined 'Shipped.' while pages fly around him.",
+      it: "Copertina di rivista 'The Daily Commit': Davide regge un giornale con il titolo 'Shipped.' mentre le pagine volano intorno a lui.",
+    },
+  },
+];
 
 /**
  * The projects in active development, each a full card at the top of Work, in
@@ -609,6 +516,11 @@ export const featuredProjects: FeaturedProjectEntry[] = [
     repo: "https://github.com/davide97g/autocratico",
     // Autocratico ships monochrome: its accent is off-white.
     brand: "oklch(0.93 0 0)",
+    areas: ["ai", "web"],
+    blurb: {
+      en: "The private register for Italian bureaucracy. An agent files everything and warns you before deadlines.",
+      it: "Il registro privato della tua burocrazia. Un agente archivia tutto e ti avvisa delle scadenze.",
+    },
     tagline: {
       en: "The private register for your Italian bureaucracy.",
       it: "Il registro privato della tua burocrazia.",
@@ -689,6 +601,11 @@ export const featuredProjects: FeaturedProjectEntry[] = [
     repo: "https://github.com/davide97g/keybordy",
     // The landing page lime, a touch yellower than the site one.
     brand: "#d6ff1f",
+    areas: ["ai", "hardware"],
+    blurb: {
+      en: "An ESP32-S3 macropad that listens. Designed, 3D-printed and assembled by hand.",
+      it: "Una macropad ESP32-S3 che ti ascolta. Progettata, stampata in 3D e montata a mano.",
+    },
     tagline: {
       en: "A macropad that listens.",
       it: "Una macropad che ti ascolta.",
@@ -773,6 +690,11 @@ export const featuredProjects: FeaturedProjectEntry[] = [
 export const projects: Project[] = [
   {
     title: "Calorico",
+    areas: ["web"],
+    blurb: {
+      en: "A calorie diary built on what Italian supermarkets actually sell.",
+      it: "Contacalorie costruito sui prodotti dei supermercati italiani.",
+    },
     description: {
       en: "A calorie and macro diary built around the products actually on Italian shelves. Every tracker sold here is an English database with a translation layer on top — search «fusilli Coop» and you get nothing — so this one starts from Open Food Facts filtered to Italy, private labels included, and fills the other half of the diary (raw chicken breast, cooked pasta, an apple) from CREA and BDA-IEO composition tables. Barcode scanning, a meal photo that comes back as food plus estimated grams, day/week/month analysis, weight trend and push reminders, in an installable PWA. Fastify and Drizzle over Postgres with trigram search, self-hosted on a VPS behind Dokploy.",
       it: "Contacalorie e diario dei macro costruito attorno ai prodotti che stanno davvero sugli scaffali italiani. Ogni app venduta qui è un database inglese con sopra uno strato di traduzione — cerchi «fusilli Coop» e non trovi niente — così questa parte da Open Food Facts filtrato sull'Italia, marche del supermercato incluse, e riempie l'altra metà del diario (petto di pollo crudo, pasta cotta, una mela) con le tabelle di composizione CREA e BDA-IEO. Scansione del codice a barre, foto del pasto che torna come alimenti più grammi stimati, analisi giorno/settimana/mese, andamento del peso e promemoria push, in una PWA installabile. Fastify e Drizzle su Postgres con ricerca trigram, self-hosted su VPS dietro Dokploy.",
@@ -792,6 +714,11 @@ export const projects: Project[] = [
   },
   {
     title: "Majestic",
+    areas: ["web"],
+    blurb: {
+      en: "A hand-written 2D world: Rust server, Phaser client.",
+      it: "Un mondo 2D scritto a mano: server Rust, client Phaser.",
+    },
     description: {
       en: "A hand-authored 2D world, where the world is data and the code only renders it: areas compiled into Tiled maps, one catalog of tilesets and brushes, kingdoms sliced from a single landmass file, and a narrative bible the NPCs are written against. A Rust server owns the content and the save state, a React + Phaser client owns none of it. Milestone one is single-player — walk Beown, talk to the people standing in it, gather and build the settlement — with the websocket scaffold already in place for when it stops being solo.",
       it: "Un mondo 2D scritto a mano, dove il mondo è dato e il codice lo disegna soltanto: aree compilate in mappe Tiled, un solo catalogo di tileset e pennelli, regni ritagliati da un unico file di continente e una bibbia narrativa su cui sono scritti gli NPC. Un server Rust possiede i contenuti e i salvataggi, il client React + Phaser non possiede niente. Il primo traguardo è single-player — girare Beown, parlare con chi ci vive, raccogliere e costruire l'insediamento — con lo scaffold websocket già pronto per quando non sarà più da soli.",
@@ -810,6 +737,11 @@ export const projects: Project[] = [
   },
   {
     title: "Thumb Studio",
+    areas: ["web"],
+    blurb: {
+      en: "A thumbnail editor in the browser, made for the channel.",
+      it: "Editor di thumbnail nel browser, nato per il canale.",
+    },
     description: {
       en: "Browser thumbnail editor for the channel, built because every generic design tool fights the 1280×720 workflow. Layer stack for text, freehand strokes, cut-out logos and emoji effects, a reusable asset library, project archive with autosave, undo/redo and one-click PNG export. Backgrounds come from a parametric generator — the 'Grainient' preset warps three colours with tunable frequency, amplitude and grain.",
       it: "Editor di thumbnail nel browser, nato perché ogni tool di design generico combatte con il workflow 1280×720. Stack di livelli per testo, tratti a mano libera, logo scontornati ed effetti emoji, libreria di asset riutilizzabili, archivio progetti con autosave, undo/redo ed export PNG in un click. Gli sfondi arrivano da un generatore parametrico: il preset «Grainient» deforma tre colori con frequenza, ampiezza e grana regolabili.",
@@ -829,6 +761,11 @@ export const projects: Project[] = [
   },
   {
     title: "Channeling",
+    areas: ["ai", "web"],
+    blurb: {
+      en: "A personal archive that answers with source and timestamp.",
+      it: "Archivio personale che risponde citando fonte e timestamp.",
+    },
     description: {
       en: "A personal signal archive. It ingests the videos I watch and the notes I keep, then answers questions with citations back to the exact source and timestamp — every claim traceable to a video second or a topic file. Answers, topics and resources are linked into a force-directed graph you can walk, with saved threads, follow-up questions and a swappable model behind them.",
       it: "Un archivio personale di segnali. Assorbe i video che guardo e le note che tengo, poi risponde citando la fonte esatta e il timestamp — ogni affermazione risalibile al secondo del video o al file di argomento. Risposte, argomenti e risorse finiscono in un grafo force-directed navigabile, con thread salvati, domande di follow-up e modello sostituibile.",
@@ -848,6 +785,11 @@ export const projects: Project[] = [
   },
   {
     title: "Pulse HR",
+    areas: ["web"],
+    blurb: {
+      en: "Open-source HR platform that puts people first.",
+      it: "Piattaforma HR open-source che mette le persone al centro.",
+    },
     description: {
       en: "Open-source, people-first HR platform. Async status logs, kudos, growth and wellbeing with manager-safe sentiment — raw signals stay with the employee, managers see aggregated trends. Bun monorepo: TanStack Router, Hono API, Neon Postgres, Astro marketing site.",
       it: "Piattaforma HR open-source che mette le persone al centro. Log di stato asincroni, kudos, crescita e benessere con sentiment a prova di manager: i segnali grezzi restano al dipendente, i manager vedono solo trend aggregati. Monorepo Bun: TanStack Router, API Hono, Neon Postgres, sito marketing in Astro.",
@@ -859,6 +801,11 @@ export const projects: Project[] = [
   },
   {
     title: "Sonarflow",
+    areas: ["ai"],
+    blurb: {
+      en: "A CLI that fixes SonarQube issues with AI.",
+      it: "CLI che risolve gli issue di SonarQube con l'AI.",
+    },
     description: {
       en: "AI-enhanced code quality CLI. Extends an open-source SonarQube CLI with AI-assisted issue resolution: automated fetching and analysis from SonarQube/SonarCloud, fix suggestions wired into the developer workflow. Distributed on npm.",
       it: "CLI per la qualità del codice potenziata dall'AI. Estende una CLI SonarQube open-source con risoluzione assistita degli issue: recupero e analisi automatici da SonarQube/SonarCloud e suggerimenti di fix integrati nel workflow. Distribuita su npm.",
@@ -869,6 +816,11 @@ export const projects: Project[] = [
   },
   {
     title: "Bitcompass",
+    areas: ["web"],
+    blurb: {
+      en: "A toolkit to start scalable web apps from a solid base.",
+      it: "Toolkit per avviare applicazioni web scalabili da una base solida.",
+    },
     description: {
       en: "Modular web architecture toolkit for bootstrapping scalable applications: standardized structure, TypeScript, a modern build setup and Supabase for auth and backend services. Built to accelerate setup and enforce code quality across teams.",
       it: "Toolkit di architettura web modulare per avviare applicazioni scalabili: struttura standardizzata, TypeScript, build moderna e Supabase per auth e servizi backend. Nato per accelerare il setup e imporre qualità del codice tra i team.",
@@ -879,6 +831,11 @@ export const projects: Project[] = [
   },
   {
     title: "Claude Opus 5 (parody)",
+    areas: ["web"],
+    blurb: {
+      en: "A parody launch page, built to study SEO and pre-rendering.",
+      it: "Una finta pagina di lancio, fatta per studiare SEO e pre-rendering.",
+    },
     description: {
       en: "A tongue-in-cheek landing page mimicking a fictional model announcement, built to explore SEO, static pre-rendering and Open Graph metadata. Fully static, with sitemap, structured meta tags and a leak-tracker page.",
       it: "Landing page ironica che imita l'annuncio di un modello immaginario, costruita per esplorare SEO, pre-rendering statico e metadati Open Graph. Completamente statica, con sitemap, meta tag strutturati e una pagina leak-tracker.",
@@ -886,29 +843,6 @@ export const projects: Project[] = [
     tags: ["HTML", "SEO", "Static Site"],
     year: "2026",
     link: "https://opus5.davideghiotto.it/",
-  },
-];
-
-export const stackGroups: StackGroup[] = [
-  {
-    name: { en: "Frontend", it: "Frontend" },
-    items: ["React", "Next.js", "Angular", "Vue 3", "TypeScript"],
-  },
-  {
-    name: { en: "Backend", it: "Backend" },
-    items: ["Node.js", "Java (Spring)", ".NET", "Python"],
-  },
-  {
-    name: { en: "Databases", it: "Database" },
-    items: ["PostgreSQL", "MongoDB", "Oracle", "MySQL"],
-  },
-  {
-    name: { en: "Cloud & DevOps", it: "Cloud & DevOps" },
-    items: ["Supabase", "Firebase", "AWS", "GitHub Actions", "Jenkins"],
-  },
-  {
-    name: { en: "AI & Data", it: "AI & Dati" },
-    items: ["Claude Code", "Codex", "TensorFlow", "Scikit-learn", "Pandas"],
   },
 ];
 
@@ -953,22 +887,3 @@ export const experiences: Experience[] = [
     },
   },
 ];
-
-/**
- * Section render order, and the anchor ids the nav points at. `journal` is the
- * detached band between 3D prints and Stack — it carries no section number, which
- * is why the numbered sections still read 01 → 06.
- */
-export const sectionOrder = [
-  "covers",
-  "hero",
-  "channel",
-  "work",
-  "prints",
-  "journal",
-  "stack",
-  "path",
-  "profile",
-] as const;
-
-export type SectionId = (typeof sectionOrder)[number];

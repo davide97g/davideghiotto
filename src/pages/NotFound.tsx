@@ -1,29 +1,28 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
-import { StateSticker } from "@/components/StateSticker";
+import Nav from "@/components/Nav";
 import { HoloButton } from "@/components/ui/holo-button";
+import { useLanguage } from "@/context/LanguageContext";
+import { ui } from "@/data/content";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 
-const NotFound = () => {
-  const location = useLocation();
+export default function NotFound() {
+  const { t } = useLanguage();
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
+    console.error("404 Error: User attempted to access non-existent route:", pathname);
+  }, [pathname]);
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-background px-6">
-      <div className="grain" aria-hidden />
-      <div className="not-found-enter max-w-md text-center">
-        <StateSticker state="notfound" float className="mx-auto mb-8 w-40 -rotate-3" />
-        <span className="hud text-primary">Signal lost</span>
-        <h1 className="display-xl mt-5">404</h1>
-        <p className="mt-6 text-xl text-muted-foreground">Oops! Page not found</p>
-        <HoloButton asChild variant="primary" size="lg" className="mt-9">
-          <a href="/">Return to Home</a>
+    <>
+      <Nav />
+      <main className="section-container py-20 md:py-28">
+        <h1 className="display-xl">404</h1>
+        <p className="mb-9 mt-5 text-xl text-muted-foreground">{t(ui.notFound.lead)}</p>
+        <HoloButton asChild variant="primary" size="lg">
+          <Link to="/">{t(ui.notFound.home)}</Link>
         </HoloButton>
-      </div>
-    </div>
+      </main>
+    </>
   );
-};
-
-export default NotFound;
+}

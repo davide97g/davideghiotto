@@ -1,10 +1,8 @@
 import Nav from "@/components/Nav";
-import ShaderBackdrop from "@/components/ShaderBackdrop";
-import Footer from "@/components/portfolio/Footer";
+import Footer from "@/components/Footer";
 import CvAgentView from "@/components/cv/CvAgentView";
 import CvAskAi from "@/components/cv/CvAskAi";
 import CvPaper from "@/components/cv/CvPaper";
-import Reveal from "@/components/motion/Reveal";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   cv,
@@ -16,7 +14,6 @@ import {
   yearsOfExperience,
 } from "@/data/cv";
 import { trackEvent, trackOutbound } from "@/lib/analytics";
-import { ScrollTrigger } from "@/lib/gsap";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -30,7 +27,6 @@ import {
   User,
   Youtube,
 } from "lucide-react";
-import { useLenis } from "lenis/react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { HoloBadge } from "@/components/ui/holo-badge";
@@ -39,21 +35,17 @@ import { StickerCard } from "@/components/ui/sticker-card";
 
 type Reader = "human" | "agent";
 
-const MARKER = "[data-slot='cv-marker'] > *";
-
-/** Section heading: the dot-and-rule language of the home page, scaled down. */
-function Marker({ index, label }: { index: string; label: string }) {
+/** Section heading over a rule. */
+function Marker({ label }: { label: string }) {
   return (
-    <Reveal selector={MARKER} y={10} stagger={0.06}>
+    <div>
       <div
         data-slot="cv-marker"
         className="flex items-center gap-3 border-b border-border pb-4"
       >
-        <span className="size-1.5 rounded-full bg-primary" aria-hidden />
-        <span className="hud text-primary">{index}</span>
-        <h2 className="hud text-foreground">{label}</h2>
+        <h2 className="text-lg font-semibold tracking-tight">{label}</h2>
       </div>
-    </Reveal>
+    </div>
   );
 }
 
@@ -64,23 +56,10 @@ function Marker({ index, label }: { index: string; label: string }) {
  */
 export default function Cv() {
   const { lang, t } = useLanguage();
-  const lenis = useLenis();
   const [reader, setReader] = useState<Reader>("human");
   const other = lang === "en" ? "it" : "en";
   const s = cvUi.sections;
 
-  useEffect(() => {
-    if (lenis) lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo({ top: 0 });
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 120);
-    return () => window.clearTimeout(id);
-  }, [lenis]);
-
-  // Swapping readers changes the page height under every ScrollTrigger below.
-  useEffect(() => {
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 60);
-    return () => window.clearTimeout(id);
-  }, [reader, lang]);
 
   useEffect(() => {
     document.title = `${t(cvUi.docTitle)} — ${cv.name}`;
@@ -116,20 +95,18 @@ export default function Cv() {
   return (
     <div className="relative min-h-screen">
       <div className="print:hidden">
-        <div className="grain" aria-hidden />
-        <ShaderBackdrop />
         <Nav />
 
-        <main className="section-container pb-24 pt-28 md:pt-36">
+        <main className="section-container pb-24 pt-10 md:pt-16">
           <Link to="/" className="hud inline-flex items-center gap-2 hover:text-primary">
             <ArrowLeft size={14} /> {t(cvUi.back)}
           </Link>
 
           {/* ------------------------------------------------------------ head */}
           <header className="mt-10 grid gap-10 border-b border-border pb-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-            <Reveal y={22} start="top 95%">
+            <div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="hud text-primary">✳ {t(cvUi.docTitle)}</span>
+                <span className="hud text-primary">{t(cvUi.docTitle)}</span>
                 <span className="hud" aria-hidden>
                   ·
                 </span>
@@ -158,16 +135,16 @@ export default function Cv() {
                       target={id === "email" ? undefined : "_blank"}
                       rel="noopener noreferrer"
                       onClick={() => trackOutbound(`cv_${id}`, url)}
-                      className="link-wipe inline-flex items-center gap-2 font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
+                      className="link-wipe inline-flex items-center gap-2 tabular-nums text-sm text-muted-foreground transition-colors hover:text-primary"
                     >
                       <Icon size={14} className="text-primary" /> {label}
                     </a>
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </div>
 
-            <Reveal y={22} delay={0.15} start="top 95%" className="flex flex-col gap-4 lg:items-end">
+            <div className="flex flex-col gap-4 lg:items-end">
               <HoloButton asChild variant="primary" size="lg">
                 <a
                   href={pdfPath(lang)}
@@ -175,7 +152,7 @@ export default function Cv() {
                   onClick={() => trackEvent("cv_download", { lang })}
                 >
                   <Download size={16} /> {t(cvUi.download)}
-                  <span className="font-mono text-xs opacity-70">{lang.toUpperCase()}</span>
+                  <span className="tabular-nums text-xs opacity-70">{lang.toUpperCase()}</span>
                 </a>
               </HoloButton>
               <a
@@ -214,7 +191,7 @@ export default function Cv() {
                   })}
                 </div>
               </div>
-            </Reveal>
+            </div>
           </header>
 
           {reader === "agent" ? (
@@ -227,9 +204,7 @@ export default function Cv() {
           ) : (
             <>
               {/* ------------------------------------------------------ stats */}
-              <Reveal
-                as="dl"
-                selector=".cv-stat"
+              <dl
                 className="grid grid-cols-2 border-b border-border md:grid-cols-4"
               >
                 {stats.map((stat, i) => (
@@ -245,14 +220,14 @@ export default function Cv() {
                     <dd className="display-md order-first text-primary">{stat.value}</dd>
                   </div>
                 ))}
-              </Reveal>
+              </dl>
 
               <div className="mt-16 grid gap-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_24rem]">
                 {/* -------------------------------------------- main column */}
                 <div className="flex min-w-0 flex-col gap-16">
                   <section>
-                    <Marker index="01" label={t(s.profile)} />
-                    <Reveal className="mt-8 flex max-w-3xl flex-col gap-5" stagger={0.1}>
+                    <Marker label={t(s.profile)} />
+                    <div className="mt-8 flex max-w-3xl flex-col gap-5">
                       {profileParagraphs(lang).map((p, i) => (
                         <p
                           key={p}
@@ -265,18 +240,16 @@ export default function Cv() {
                           {p}
                         </p>
                       ))}
-                    </Reveal>
+                    </div>
                   </section>
 
                   <section>
-                    <Marker index="02" label={t(s.experience)} />
+                    <Marker label={t(s.experience)} />
                     <ol className="relative mt-10 ml-1 border-l border-border">
                       {cv.experience.map((job) => (
-                        <Reveal
-                          as="li"
+                        <li
                           key={job.company}
                           className="relative pb-10 pl-8 last:pb-0 md:pl-10"
-                          y={20}
                         >
                           <span
                             className="absolute -left-[5px] top-1.5 size-2.5 rounded-full border border-primary bg-background"
@@ -327,14 +300,14 @@ export default function Cv() {
                               </HoloBadge>
                             ))}
                           </div>
-                        </Reveal>
+                        </li>
                       ))}
                     </ol>
                   </section>
 
                   <section>
-                    <Marker index="03" label={t(s.projects)} />
-                    <Reveal className="mt-10 grid gap-5 md:grid-cols-2" stagger={0.12}>
+                    <Marker label={t(s.projects)} />
+                    <div className="mt-10 grid gap-5 md:grid-cols-2">
                       {cv.projects.map((p) => (
                         <StickerCard key={p.name} glass ticks className="h-full gap-0">
                           <div className="flex items-center justify-between gap-3">
@@ -380,15 +353,15 @@ export default function Cv() {
                           </div>
                         </StickerCard>
                       ))}
-                    </Reveal>
+                    </div>
                   </section>
                 </div>
 
                 {/* -------------------------------------------------- aside */}
                 <aside className="flex flex-col gap-14 lg:sticky lg:top-24 lg:self-start">
                   <section>
-                    <Marker index="04" label={t(s.ai)} />
-                    <Reveal className="mt-7">
+                    <Marker label={t(s.ai)} />
+                    <div className="mt-7">
                       <span className="hud">{t(cvUi.aiTools)}</span>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {cv.ai.tools.map((tool) => (
@@ -405,12 +378,12 @@ export default function Cv() {
                           </li>
                         ))}
                       </ul>
-                    </Reveal>
+                    </div>
                   </section>
 
                   <section>
-                    <Marker index="05" label={t(s.skills)} />
-                    <Reveal as="dl" selector=".cv-skill" className="mt-7 flex flex-col gap-5">
+                    <Marker label={t(s.skills)} />
+                    <dl className="mt-7 flex flex-col gap-5">
                       {cv.skills.map((g) => (
                         <div key={g.name.en} className="cv-skill">
                           <dt className="hud">{t(g.name)}</dt>
@@ -423,12 +396,12 @@ export default function Cv() {
                           </dd>
                         </div>
                       ))}
-                    </Reveal>
+                    </dl>
                   </section>
 
                   <section>
-                    <Marker index="06" label={t(s.education)} />
-                    <Reveal as="ul" className="mt-7 flex flex-col gap-5">
+                    <Marker label={t(s.education)} />
+                    <ul className="mt-7 flex flex-col gap-5">
                       {cv.education.map((e) => (
                         <li key={e.degree.en}>
                           <span className="hud">
@@ -440,12 +413,12 @@ export default function Cv() {
                           </p>
                         </li>
                       ))}
-                    </Reveal>
+                    </ul>
                   </section>
 
                   <section>
-                    <Marker index="07" label={t(s.languages)} />
-                    <Reveal as="ul" className="mt-7 flex flex-col gap-4">
+                    <Marker label={t(s.languages)} />
+                    <ul className="mt-7 flex flex-col gap-4">
                       {cv.languages.map((l) => (
                         <li key={l.name.en}>
                           <p className="font-medium">{t(l.name)}</p>
@@ -454,7 +427,7 @@ export default function Cv() {
                           </p>
                         </li>
                       ))}
-                    </Reveal>
+                    </ul>
                   </section>
                 </aside>
               </div>
@@ -462,9 +435,9 @@ export default function Cv() {
           )}
 
           {/* --------------------------------------------------------- ask AI */}
-          <Reveal className="mt-24" y={24}>
+          <div className="mt-24">
             <CvAskAi />
-          </Reveal>
+          </div>
         </main>
 
         <Footer />

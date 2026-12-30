@@ -3,7 +3,7 @@ import { StateSticker } from "@/components/StateSticker";
 import { HoloButton } from "@/components/ui/holo-button";
 import { useLanguage } from "@/context/LanguageContext";
 import { ui } from "@/data/content";
-import { prefersReducedMotion } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/lib/utils";
 import { formatBytes, type PrintModel } from "@/lib/printsGithub";
 import { useEffect, useRef, useState } from "react";
 

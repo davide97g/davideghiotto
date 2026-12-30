@@ -70,7 +70,6 @@ export default function CvAskAi() {
               onChange={(e) => setJob(e.target.value)}
               placeholder={t(cvUi.ask.placeholder)}
               rows={5}
-              data-lenis-prevent
             />
           </GlowField>
           <div className="flex flex-wrap gap-3">

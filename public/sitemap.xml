@@ -13,6 +13,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/" />
   </url>
   <url>
+    <loc>https://davideghiotto.it/3d</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davideghiotto.it/3d" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://davideghiotto.it/3d?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davideghiotto.it/3d" />
+  </url>
+  <url>
     <loc>https://davideghiotto.it/ral</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>

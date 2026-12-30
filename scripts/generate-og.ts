@@ -14,23 +14,24 @@ const run = promisify(execFile);
 const CHROME = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const publicDir = resolve(process.cwd(), "public");
 const tmp = mkdtempSync(join(tmpdir(), "og-"));
-const portrait = `data:image/png;base64,${readFileSync(join(publicDir, "davide-point-900.png")).toString("base64")}`;
+// The hero, copy hidden, shot at 1440x900 once the ribbons have settled.
+const hero = `data:image/jpeg;base64,${readFileSync(join(import.meta.dirname, "assets/og-hero.jpg")).toString("base64")}`;
 
 const html = (title: string, label: string) => {
   const size = title.length > 34 ? 68 : title.length > 22 ? 80 : 96;
   return `<!doctype html><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Geist+Mono:wght@500&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=block">
 <style>
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;position:relative;background:oklch(0.145 0.006 285);color:oklch(0.965 0.004 285);font-family:"Bricolage Grotesque"}
-img{position:absolute;right:20px;top:50px;width:480px}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#3d3942;color:#f7f7f8;font-family:Geist}
+img{position:absolute;left:100px;top:-70px;width:1200px}
 main{position:absolute;left:72px;top:64px;bottom:64px;width:650px;display:flex;flex-direction:column;justify-content:space-between}
-p{font:500 20px "Geist Mono";letter-spacing:.08em;text-transform:uppercase;color:oklch(0.85 0.17 115)}
-h1{font-size:${size}px;line-height:1;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+p{font-size:22px;font-weight:500;opacity:.8}
+h1{font-size:${size}px;line-height:1;letter-spacing:-.05em;font-weight:650;text-wrap:balance}
 footer{font-size:30px;font-weight:700}
-footer span{color:oklch(0.68 0.012 285)}
+footer span{font-weight:400;opacity:.7}
 </style>
-<img src="${portrait}"><main><p>${escapeHtml(label)}</p><h1>${escapeHtml(title)}</h1><footer>Davide Ghiotto <span>davideghiotto.it</span></footer></main>`;
+<img src="${hero}"><main><p>${escapeHtml(label)}</p><h1>${escapeHtml(title)}</h1><footer>Davide Ghiotto <span>davideghiotto.it</span></footer></main>`;
 };
 
 const cards = [...new Map(pages.map((p) => [p.card, p])).values()].flatMap((page) =>

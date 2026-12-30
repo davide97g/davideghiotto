@@ -9,7 +9,6 @@
  * only while `setActive(true)`, so an off-screen viewer costs nothing.
  */
 
-import { gsap } from "@/lib/gsap";
 import {
   ACESFilmicToneMapping,
   BackSide,
@@ -167,7 +166,7 @@ export function createPrintScene(
 
   let active = false;
   let idleTimer = 0;
-  let reveal: gsap.core.Tween | null = null;
+  let reveal = 0;
   let framed: Box3 | null = null;
   const owned: BufferGeometry[] = [];
 
@@ -206,7 +205,7 @@ export function createPrintScene(
   observer.observe(canvas);
 
   function clearModel() {
-    reveal?.kill();
+    cancelAnimationFrame(reveal);
     pivot.clear();
     owned.splice(0).forEach((g) => g.dispose());
   }
@@ -324,15 +323,15 @@ export function createPrintScene(
         cut.constant = OPEN;
         render();
       } else {
-        const state = { h: 0 };
         cut.constant = 0;
-        reveal = gsap.to(state, {
-          h: size.y * 1.001,
-          duration: 1.6,
-          ease: "power2.inOut",
-          onUpdate: () => (cut.constant = state.h),
-          onComplete: () => (cut.constant = OPEN),
-        });
+        const start = performance.now();
+        const rise = (now: number) => {
+          const k = Math.min(1, (now - start) / 1600);
+          const eased = k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+          cut.constant = k < 1 ? size.y * 1.001 * eased : OPEN;
+          if (k < 1) reveal = requestAnimationFrame(rise);
+        };
+        reveal = requestAnimationFrame(rise);
       }
 
       return { triangles: Math.round(triangles), size: [size.x, size.z, size.y] };

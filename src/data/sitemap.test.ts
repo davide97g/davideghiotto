@@ -42,8 +42,8 @@ describe("sitemap", () => {
     }
   });
 
-  it("has one url entry per post plus landing, RAL, CV, privacy and cookies", () => {
-    expect(sitemap.split("<url>").length - 1).toBe(journalPosts.length + 5);
+  it("has one url entry per post plus landing, 3D, RAL, CV, privacy and cookies", () => {
+    expect(sitemap.split("<url>").length - 1).toBe(journalPosts.length + 6);
   });
 
 

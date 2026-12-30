@@ -34,6 +34,7 @@ const holoButtonVariants = cva(
           "bg-primary text-primary-foreground hover:bg-primary/90 hover:duck-glow-primary active:scale-[0.98]",
         outline:
           "sticker border-border bg-transparent hover:border-primary hover:text-primary active:scale-[0.98]",
+        secondary: "bg-[oklch(0.17_0.005_300/0.62)] text-foreground hover:bg-[oklch(0.17_0.005_300/0.85)] active:scale-[0.98]",
         ghost: "hover:bg-secondary hover:text-secondary-foreground",
       },
       size: {

@@ -33,7 +33,7 @@ async function bodyMarkdown(page: PageMeta, lang: LangId): Promise<string> {
   if (page.kind === "legal") {
     return `# ${page.title[lang]}\n\n${await loadLegalBody(page.slug as LegalDocId, lang)}`;
   }
-  if (page.kind === "ral") return intro;
+  if (page.kind === "ral" || page.kind === "prints") return intro;
   return [
     `# ${bio.name}\n\n${page.description[lang]}\n`,
     ...featuredProjects.map((p) => `- [${p.name}](${p.site}): ${p.tagline[lang]}`),

@@ -12,8 +12,8 @@ import {
   type RalBump,
   type RalCompanyId,
 } from "@/data/ral";
-import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
-import { useMemo, useRef } from "react";
+import { prefersReducedMotion } from "@/lib/utils";
+import { useMemo } from "react";
 import {
   Area,
   CartesianGrid,
@@ -211,7 +211,6 @@ export default function RalChart({
   onReveal,
 }: RalChartProps) {
   const { lang, t } = useLanguage();
-  const scope = useRef<HTMLDivElement>(null);
 
   const data = useMemo<Point[]>(() => {
     return bumps
@@ -265,20 +264,8 @@ export default function RalChart({
 
   const yMax = Math.ceil(((currentAmount ?? 50_000) * 1.18) / 5000) * 5000;
 
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return;
-      gsap.fromTo(
-        ".ral-chart-shell",
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.9, ease: "expo.out" }
-      );
-    },
-    { scope, dependencies: [unlocked], revertOnUpdate: true }
-  );
-
   return (
-    <div ref={scope} className="ral-chart-shell relative">
+    <div className="relative">
       <div className="mb-6 flex flex-wrap items-center gap-3">
         {ralCompanies.map((c) => (
           <span
@@ -320,7 +307,7 @@ export default function RalChart({
                 tickFormatter={(v: number) =>
                   formatRalMonth(new Date(v).toISOString(), lang)
                 }
-                tick={{ fill: "var(--muted-foreground)", fontSize: 11, fontFamily: "JetBrains Mono" }}
+                tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
                 axisLine={{ stroke: "var(--border)" }}
                 tickLine={false}
                 minTickGap={48}
@@ -331,7 +318,7 @@ export default function RalChart({
                 tickFormatter={(v: number) =>
                   unlocked ? formatRalShort(v) : "···"
                 }
-                tick={{ fill: "var(--muted-foreground)", fontSize: 11, fontFamily: "JetBrains Mono" }}
+                tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 width={48}

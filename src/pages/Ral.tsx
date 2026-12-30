@@ -1,8 +1,5 @@
 import Nav from "@/components/Nav";
-import ShaderBackdrop from "@/components/ShaderBackdrop";
-import Footer from "@/components/portfolio/Footer";
-import Reveal from "@/components/motion/Reveal";
-import SplitReveal from "@/components/motion/SplitReveal";
+import Footer from "@/components/Footer";
 import RalChart from "@/components/ral/RalChart";
 import RalGate from "@/components/ral/RalGate";
 import RalTimeline from "@/components/ral/RalTimeline";
@@ -24,13 +21,10 @@ import {
   unlockSecondsLeft,
   type RalAccess,
 } from "@/lib/ralAccess";
-import { ScrollTrigger } from "@/lib/gsap";
 import { ArrowLeft, Eye, Timer, TrendingUp } from "lucide-react";
-import { useLenis } from "lenis/react";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { HoloButton } from "@/components/ui/holo-button";
-import { DuckSectionMarker } from "@/components/ui/duck-section-marker";
 import { StickerCard } from "@/components/ui/sticker-card";
 
 /**
@@ -42,7 +36,6 @@ import { StickerCard } from "@/components/ui/sticker-card";
  */
 export default function RalPage() {
   const { lang, t } = useLanguage();
-  const lenis = useLenis();
   const [access, setAccess] = useState<RalAccess | null>(null);
   const [data, setData] = useState<RalUnlockedData | null>(null);
   const [hydrated, setHydrated] = useState(false);
@@ -125,13 +118,6 @@ export default function RalPage() {
   }, [access]);
 
   useEffect(() => {
-    if (lenis) lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo({ top: 0 });
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 120);
-    return () => window.clearTimeout(id);
-  }, [lenis]);
-
-  useEffect(() => {
     document.title = `${t(ui.ral.title)} — ${bio.name}`;
     return () => {
       document.title = `${bio.name} — Full-Stack Engineer, Frontend Lead, AI-Native`;
@@ -163,11 +149,9 @@ export default function RalPage() {
 
   return (
     <div className="relative min-h-screen">
-      <div className="grain" aria-hidden />
-      <ShaderBackdrop />
       <Nav />
 
-      <main className="section-container relative z-10 pb-24 pt-28 md:pt-32">
+      <main className="section-container relative z-10 pb-24 pt-10 md:pt-16">
         <HoloButton
           asChild
           variant="outline"
@@ -177,16 +161,7 @@ export default function RalPage() {
             <ArrowLeft size={14} /> {t(ui.ral.back)}
           </Link>
         </HoloButton>
-
-        {/* Reveal has to stay the outer element: it needs a ref, and it
-            staggers the parts of the marker rather than the marker itself. */}
-        <Reveal selector="[data-slot='duck-section-marker'] > *" stagger={0.06} className="mt-12">
-          <DuckSectionMarker index="RAL" className="border-b border-border pb-6">
-            {t(ui.ral.label)}
-          </DuckSectionMarker>
-        </Reveal>
-
-        <SplitReveal as="h1" text={t(ui.ral.title)} className="display-lg mt-10" />
+        <h1 className="display-lg mt-10">{t(ui.ral.title)}</h1>
 
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
           {t(ui.ral.lead)}
@@ -255,7 +230,7 @@ export default function RalPage() {
               <Eye size={16} className="shrink-0 text-primary" aria-hidden />
               <div className="min-w-0">
                 <p className="hud text-primary">{t(ui.ral.unlocked)}</p>
-                <p className="mt-1 truncate font-mono text-sm text-foreground sm:text-base">
+                <p className="mt-1 truncate tabular-nums text-sm text-foreground sm:text-base">
                   {access.email}
                 </p>
               </div>
@@ -274,7 +249,7 @@ export default function RalPage() {
               <div className="min-w-[7.5rem]">
                 <p className="hud text-primary">{t(ui.ral.expiresIn)}</p>
                 <p
-                  className={`mt-1 font-mono text-3xl font-bold tabular-nums tracking-tight text-accent-glow sm:text-4xl ${
+                  className={`mt-1 text-3xl font-bold tabular-nums tracking-tight text-accent-glow sm:text-4xl ${
                     secondsLeft <= 300 ? "animate-pulse" : ""
                   }`}
                 >
@@ -285,15 +260,8 @@ export default function RalPage() {
           </div>
         )}
 
-        <section className="group/section mt-20">
-          {/* Reveal has to stay the outer element: it needs a ref, and it
-              staggers the parts of the marker rather than the marker itself. */}
-          <Reveal selector="[data-slot='duck-section-marker'] > *" stagger={0.06}>
-            <DuckSectionMarker index="01" className="border-b border-border pb-6">
-              {t(ui.ral.chartLabel)}
-            </DuckSectionMarker>
-          </Reveal>
-          <h2 className="mt-8 flex items-center gap-3 font-display text-3xl font-bold tracking-tight md:text-4xl">
+        <section className="mt-20">
+          <h2 className="mt-8 flex items-center gap-3 font-display text-3xl font-semibold tracking-tight md:text-4xl">
             <TrendingUp size={28} className="text-primary" />
             {t(ui.ral.chartTitle)}
           </h2>
@@ -334,7 +302,7 @@ function Stat({
     <StickerCard glass className="gap-0 p-5">
       <p className="hud text-muted-foreground">{label}</p>
       <p
-        className={`mt-3 font-display text-3xl font-bold tracking-tight ${
+        className={`mt-3 font-display text-3xl font-semibold tracking-tight ${
           accent ? "text-accent-glow" : ""
         }`}
       >

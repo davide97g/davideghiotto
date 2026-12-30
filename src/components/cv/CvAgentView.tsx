@@ -85,10 +85,7 @@ export default function CvAgentView() {
           </HoloButton>
         </div>
       </div>
-      {/* data-lenis-prevent hands the wheel to this box: Lenis owns page scroll
-          and would otherwise swallow it. */}
       <pre
-        data-lenis-prevent
         tabIndex={0}
         className="max-h-[72vh] overflow-auto whitespace-pre-wrap break-words p-5 font-mono text-xs leading-relaxed text-muted-foreground md:p-7 md:text-[0.8125rem]"
       >

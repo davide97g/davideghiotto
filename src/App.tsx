@@ -1,10 +1,9 @@
 import AnalyticsRouteListener from "@/components/AnalyticsRouteListener";
 import CookieBanner from "@/components/CookieBanner";
-import SmoothScroll from "@/components/SmoothScroll";
+import ScrollManager from "@/components/ScrollManager";
 import { QuackToastProvider } from "@/components/ui/quack-toast";
 import { ConsentProvider } from "@/context/ConsentContext";
 import { LanguageProvider } from "@/context/LanguageContext";
-import PageTransition from "@/components/motion/PageTransition";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
@@ -17,6 +16,7 @@ import NotFound from "./pages/NotFound";
  */
 const JournalPost = lazy(() => import("./pages/JournalPost"));
 const RalPage = lazy(() => import("./pages/Ral"));
+const PrintsPage = lazy(() => import("./pages/Prints"));
 const CvPage = lazy(() => import("./pages/Cv"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Cookies = lazy(() => import("./pages/Cookies"));
@@ -32,23 +32,21 @@ const App = () => (
       <BrowserRouter>
         <LanguageProvider>
           <ConsentProvider>
-            <SmoothScroll>
-              <AnalyticsRouteListener />
-              <Suspense fallback={<div className="min-h-screen bg-background" />}>
-                <PageTransition>
-                  <Routes>
-                    <Route path="/" element={<Index />} />
-                    <Route path="/journal/:slug" element={<JournalPost />} />
-                    <Route path="/ral" element={<RalPage />} />
-                    <Route path="/cv" element={<CvPage />} />
-                    <Route path="/privacy" element={<Privacy />} />
-                    <Route path="/cookies" element={<Cookies />} />
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </PageTransition>
-              </Suspense>
-              <CookieBanner />
-            </SmoothScroll>
+            <ScrollManager />
+            <AnalyticsRouteListener />
+            <Suspense fallback={<div className="min-h-screen bg-background" />}>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/journal/:slug" element={<JournalPost />} />
+                <Route path="/ral" element={<RalPage />} />
+                <Route path="/3d" element={<PrintsPage />} />
+                <Route path="/cv" element={<CvPage />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/cookies" element={<Cookies />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+            <CookieBanner />
           </ConsentProvider>
         </LanguageProvider>
       </BrowserRouter>

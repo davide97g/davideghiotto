@@ -59,6 +59,12 @@ const entry = ({ path, lastmod, changefreq, priority }) =>
 const urls = [
   entry({ path: "/", lastmod: latest, changefreq: "weekly", priority: "1.0" }),
   entry({
+    path: "/3d",
+    lastmod: "2026-12-30",
+    changefreq: "monthly",
+    priority: "0.6",
+  }),
+  entry({
     path: "/ral",
     lastmod: latest,
     changefreq: "monthly",

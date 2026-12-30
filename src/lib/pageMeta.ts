@@ -14,7 +14,7 @@ import { legalDocs } from "@/data/legal";
 
 export const LANGS: LangId[] = ["en", "it"];
 
-export type PageKind = "home" | "cv" | "ral" | "legal" | "post";
+export type PageKind = "home" | "cv" | "prints" | "ral" | "legal" | "post";
 
 export interface PageMeta {
   kind: PageKind;
@@ -75,6 +75,15 @@ export const pages: PageMeta[] = [
     card: "cv",
     cardTitle: cvUi.docTitle,
     cardLabel: ui.hero.eyebrow,
+  },
+  {
+    kind: "prints",
+    path: "/3d",
+    title: withName(ui.prints.label),
+    description: ui.prints.lead,
+    card: "3d",
+    cardTitle: ui.prints.title,
+    cardLabel: ui.prints.label,
   },
   {
     kind: "ral",

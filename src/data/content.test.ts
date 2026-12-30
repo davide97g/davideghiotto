@@ -2,14 +2,12 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  cover,
+  covers,
   experiences,
   featuredProjects,
   principles,
   projects,
   socials,
-  stackGroups,
-  summary,
   ui,
 } from "./content";
 
@@ -41,11 +39,9 @@ describe("localized content", () => {
   collect(
     {
       ui,
-      cover,
-      summary,
+      covers,
       principles,
       projects,
-      stackGroups,
       experiences,
       featuredProjects,
     },

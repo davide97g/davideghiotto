@@ -1,10 +1,8 @@
-import Reveal from "@/components/motion/Reveal";
 import CompanyLogo from "@/components/ral/CompanyLogo";
 import RevealRalButton from "@/components/ral/RevealRalButton";
 import { useLanguage } from "@/context/LanguageContext";
 import { ui } from "@/data/content";
 import { formatRalMonth, ralCompanies, type RalBump } from "@/data/ral";
-import { DuckSectionMarker } from "@/components/ui/duck-section-marker";
 
 interface RalTimelineProps {
   unlocked: boolean;
@@ -17,14 +15,6 @@ export default function RalTimeline({ unlocked, bumps, onReveal }: RalTimelinePr
 
   return (
     <section className="group/section mt-24">
-      {/* Reveal has to stay the outer element: it needs a ref, and it
-          staggers the parts of the marker rather than the marker itself. */}
-      <Reveal selector="[data-slot='duck-section-marker'] > *" stagger={0.06}>
-        <DuckSectionMarker index="02" className="border-b border-border pb-6">
-          {t(ui.ral.timeline.label)}
-        </DuckSectionMarker>
-      </Reveal>
-
       <h2 className="display-lg mt-10">{t(ui.ral.timeline.title)}</h2>
       <p className="mt-5 max-w-2xl text-muted-foreground">{t(ui.ral.timeline.lead)}</p>
 
@@ -74,12 +64,12 @@ export default function RalTimeline({ unlocked, bumps, onReveal }: RalTimelinePr
                 </span>
                 {isCurrent && (
                   <span className="hud text-primary border border-primary/40 px-2 py-0.5">
-                    {t(ui.path.current)}
+                    {t(ui.ral.currentLabel)}
                   </span>
                 )}
               </div>
 
-              <h3 className="mt-3 font-display text-2xl font-bold tracking-tight md:text-3xl">
+              <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight md:text-3xl">
                 {t(company.role)}
               </h3>
 
@@ -102,7 +92,7 @@ export default function RalTimeline({ unlocked, bumps, onReveal }: RalTimelinePr
                       <span className="hud text-muted-foreground">
                         {formatRalMonth(bump.date, lang)}
                       </span>
-                      <span className="font-mono text-sm text-foreground">
+                      <span className="tabular-nums text-sm text-foreground">
                         {unlocked && typeof bump.amount === "number" ? (
                           new Intl.NumberFormat(lang === "it" ? "it-IT" : "en-US", {
                             style: "currency",

@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { sectionOrder } from "./content";
 import {
   hasBody,
   journalPlatforms,
@@ -15,20 +14,6 @@ const LANGS = ["en", "it"] as const;
 const PLATFORM_IDS: JournalPlatformId[] = ["linkedin", "youtube", "instagram", "github", "site"];
 
 describe("journal section", () => {
-  it("is detached, between prints and stack", () => {
-    expect([...sectionOrder]).toEqual([
-      "covers",
-      "hero",
-      "channel",
-      "work",
-      "prints",
-      "journal",
-      "stack",
-      "path",
-      "profile",
-    ]);
-  });
-
   it("only lists platforms the rail can render an icon for", () => {
     for (const platform of journalPlatforms) expect(PLATFORM_IDS).toContain(platform.id);
   });

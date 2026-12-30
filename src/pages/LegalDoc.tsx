@@ -1,13 +1,9 @@
 import Nav from "@/components/Nav";
-import ShaderBackdrop from "@/components/ShaderBackdrop";
-import Footer from "@/components/portfolio/Footer";
-import Reveal from "@/components/motion/Reveal";
+import Footer from "@/components/Footer";
 import { useLanguage } from "@/context/LanguageContext";
 import { bio, ui } from "@/data/content";
 import { legalDocs, loadLegalBody, type LegalDocId } from "@/data/legal";
-import { ScrollTrigger } from "@/lib/gsap";
 import { ArrowLeft } from "lucide-react";
-import { useLenis } from "lenis/react";
 import { useEffect, useState } from "react";
 import Markdown from "react-markdown";
 import { Link } from "react-router-dom";
@@ -20,7 +16,6 @@ type LegalDocProps = {
 
 export default function LegalDoc({ id }: LegalDocProps) {
   const { lang, t } = useLanguage();
-  const lenis = useLenis();
   const meta = legalDocs[id];
   const [body, setBody] = useState("");
 
@@ -33,13 +28,6 @@ export default function LegalDoc({ id }: LegalDocProps) {
       stale = true;
     };
   }, [id, lang]);
-
-  useEffect(() => {
-    if (lenis) lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo({ top: 0 });
-    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
-    return () => window.clearTimeout(timer);
-  }, [lenis, id]);
 
   useEffect(() => {
     document.title = `${t(meta.title)} — ${bio.name}`;
@@ -56,12 +44,10 @@ export default function LegalDoc({ id }: LegalDocProps) {
 
   return (
     <div className="relative min-h-screen">
-      <div className="grain" aria-hidden />
-      <ShaderBackdrop />
       <Nav />
 
       <main className="section-container py-28 md:py-36">
-        <Reveal>
+        <div>
           <HoloButton
             asChild
             variant="outline"
@@ -75,17 +61,17 @@ export default function LegalDoc({ id }: LegalDocProps) {
             {t(ui.legal.updated)} · {updated}
           </span>
           <h1 className="display-lg mt-4 max-w-3xl">{t(meta.title)}</h1>
-        </Reveal>
+        </div>
 
         {/* The prose class rather than <DuckProse>, because Reveal has to be the
             element that staggers these children and it cannot forward a ref. */}
-        <Reveal className="duck-prose mt-14 max-w-[68ch]">
+        <div className="duck-prose mt-14 max-w-[68ch]">
           {body ? (
             <Markdown remarkPlugins={[remarkGfm]}>{body}</Markdown>
           ) : (
             <p className="text-muted-foreground">…</p>
           )}
-        </Reveal>
+        </div>
       </main>
 
       <Footer />
