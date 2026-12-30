@@ -12,6 +12,7 @@ type Filter = (typeof FILTERS)[number];
 const row =
   "group grid grid-cols-[5.25rem_1fr] items-center gap-x-4 gap-y-1 border-b py-3.5 md:grid-cols-[7rem_1fr_1.5fr_7.5rem] md:gap-x-5.5";
 const thumb = "h-14 w-full rounded-lg object-cover max-md:row-span-2 md:h-16.5";
+const cardLink = "py-1.5 underline-offset-4 hover:underline";
 const rowTitle = "text-xl font-medium tracking-tight";
 
 function RowBody({ initial, title, blurb, note }: { initial: string; title: string; blurb: string; note: string }) {
@@ -31,11 +32,15 @@ function RowBody({ initial, title, blurb, note }: { initial: string; title: stri
   );
 }
 
-/** Every project in one list: the two in active development large, the rest one line each. */
+/** Every project in one list: the current ones large, the first across the full width, the rest one line each. */
 export default function WorkSection() {
   const { t } = useLanguage();
   const [filter, setFilter] = useState<Filter>("all");
   const shown = (areas: ProjectArea[]) => filter === "all" || areas.includes(filter);
+
+  const featured = featuredProjects.filter((p) => shown(p.areas));
+  // An odd count gives the first card the full row, so no card is left alone.
+  const isWide = (i: number) => i === 0 && featured.length % 2 === 1;
 
   return (
     <section id="work" className="home-section">
@@ -59,11 +64,11 @@ export default function WorkSection() {
       </SectionHead>
 
       <div className="grid gap-4 md:grid-cols-2">
-        {featuredProjects.filter((p) => shown(p.areas)).map((p) => (
-          <article key={p.id} className="group relative overflow-hidden rounded-[1.125rem] bg-card">
+        {featured.map((p, i) => (
+          <article key={p.id} className={`group relative overflow-hidden rounded-[1.125rem] bg-card ${isWide(i) ? "md:col-span-2" : ""}`}>
             <picture>
               <source srcSet={p.shots[0].avif} type="image/avif" />
-              <img src={p.shots[0].fallback} alt={t(p.shots[0].alt)} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+              <img src={p.shots[0].fallback} alt={t(p.shots[0].alt)} loading="lazy" className={`w-full object-cover ${isWide(i) ? "aspect-[4/3] object-[10%] md:aspect-[21/9]" : "aspect-[16/10]"}`} />
             </picture>
             <div className="px-5.5 pb-6 pt-5">
               <h3 className="text-2xl font-semibold tracking-tight">
@@ -79,13 +84,17 @@ export default function WorkSection() {
                 </a>
               </h3>
               <p className="mt-1 text-muted-foreground">{t(p.blurb)}</p>
-              <p className="relative mt-3 flex w-fit gap-5 text-[0.9375rem] font-medium">
-                <a href={watchUrl(p.trailers[0].id)} target="_blank" rel="noopener noreferrer" className="py-1.5 underline-offset-4 hover:underline">
-                  {t(ui.work.trailer)}
-                </a>
-                <a href={p.repo} target="_blank" rel="noopener noreferrer" className="py-1.5 underline-offset-4 hover:underline">
-                  {t(ui.work.source)}
-                </a>
+              <p className="relative mt-3 flex w-fit gap-5 text-[0.9375rem] font-medium empty:hidden">
+                {p.trailers[0] && (
+                  <a href={watchUrl(p.trailers[0].id)} target="_blank" rel="noopener noreferrer" className={cardLink}>
+                    {t(ui.work.trailer)}
+                  </a>
+                )}
+                {p.repo && (
+                  <a href={p.repo} target="_blank" rel="noopener noreferrer" className={cardLink}>
+                    {t(ui.work.source)}
+                  </a>
+                )}
               </p>
             </div>
           </article>

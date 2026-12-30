@@ -15,7 +15,7 @@ export default function NowStrip() {
   const { t } = useLanguage();
   const day = useDayMonth();
   const { videos } = useChannelData();
-  const bench = featuredProjects.find((p) => p.id === "keybordy-mp") ?? featuredProjects[0];
+  const bench = featuredProjects[0];
   const video = videos[0];
   const note = journalPosts[0];
 

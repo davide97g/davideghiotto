@@ -67,18 +67,23 @@ describe("localized content", () => {
 });
 
 describe("featured projects", () => {
-  it("each point at a live site, a public repo and a mark that ships", () => {
-    expect(featuredProjects.map((p) => p.id)).toEqual(["autocratico", "keybordy-mp"]);
+  it("each point at a live site, a public repo when there is one, and a mark that ships", () => {
+    expect(featuredProjects.map((p) => p.id)).toEqual([
+      "mirage",
+      "echo-dot",
+      "homelab",
+      "autocratico",
+      "keybordy-mp",
+    ]);
     for (const p of featuredProjects) {
       expect(p.site, p.id).toMatch(/^https:\/\//);
-      expect(p.repo, p.id).toMatch(/^https:\/\/github\.com\/davide97g\//);
+      if (p.repo) expect(p.repo, p.id).toMatch(/^https:\/\/github\.com\/davide97g\//);
       expect(existsSync(join("public", p.logo)), p.logo).toBe(true);
     }
   });
 
-  it("each carry a trailer and screenshots that exist in public/", () => {
+  it("each carry screenshots that exist in public/", () => {
     for (const p of featuredProjects) {
-      expect(p.trailers.length, p.id).toBeGreaterThan(0);
       for (const trailer of p.trailers) expect(trailer.id, p.id).toMatch(/^[A-Za-z0-9_-]{11}$/);
       expect(p.shots.length, p.id).toBeGreaterThan(0);
       for (const shot of p.shots) {

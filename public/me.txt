@@ -165,6 +165,38 @@ A shadcn-compatible component registry — sticker cards, holo buttons, HUD labe
 
 ## Projects in active development
 
+### Mirage — A role-playing game under a sun that never moves.
+
+A 3D role-playing game that runs in the browser, written in TypeScript and three.js, with its own world, music and voices. It is in closed beta: the site takes the emails of whoever wants to get in.
+
+- Runs in the browser, nothing to install
+- Played in English
+- Stack: TypeScript, three.js, Bun
+- Site: https://stillsun.world/
+
+### Echo Dot — Hey Jarvis, and Claude picks up.
+
+An unlocked third-generation Echo Dot. The wake word opens a real Claude Code voice call on the mini PC at home: it knows the state of the homelab, drives the TV, keeps timers and the shopping list, and works on my repositories, publishing only after I say yes.
+
+- A real conversation: it goes on as long as needed, then hangs up by itself
+- Speaks first when a server has a problem
+- Finds a film scene from its description and plays it on the TV
+- Stack: Echo Dot 3, Claude Code, Home Assistant, Parakeet, Piper, Python
+- Site: https://homelab.davideghiotto.it/#jarvis
+- Code: https://github.com/davide97g/homelab/tree/main/apps/tv/jarvis-line
+
+### Homelab — A small data centre at home, run like production.
+
+A mini PC and a NAS on one private network, serving 13+ self-hosted services to the house and the web. Push to main, GitHub Actions checks it, Dokploy ships it through a Cloudflare Tunnel.
+
+- No inbound ports open
+- Prometheus, Grafana and Loki, plus a public status page
+- Automated backups with restore drills
+- Stack: Docker, Dokploy, Cloudflare, Grafana, Ollama
+- Site: https://homelab.davideghiotto.it/
+- Code: https://github.com/davide97g/homelab
+- Video: Homelab from zero: NAS and mini PC (live, in Italian) — https://www.youtube.com/watch?v=G0JiXB4-XiA
+
 ### Autocratico — The private register for your Italian bureaucracy.
 
 Deadlines, payments, checks and cases, kept in plain-text files and shown in a web app you install on phone and desktop. An always-on Claude Code agent files whatever arrives — Gmail, forwarded PEC, photos, Telegram messages, WhatsApp exports — updates the deadlines, opens the cases and pings you on Telegram. Every change it makes is a git commit you can undo.

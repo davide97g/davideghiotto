@@ -79,8 +79,10 @@ or decorative markers.**
   (`#journal`), then `Footer` (`#contact`). The nav lists exactly those stops plus the CV; it has no
   drawer, and on phones the links take a second row.
 - `src/data/content.ts` holds `bio`, `ui` (all chrome strings), `principles`, `featuredProjects`,
-  `projects`, `experiences`, `covers`, `socials`. Featured projects are the large cards; `projects`
-  are one line each. Every project has a `blurb` (what the home shows) and `areas` (what the filter
+  `projects`, `experiences`, `covers`, `socials`. Featured projects are the large cards, current ones
+  first: the first also fills the "on the bench" cell, and spans the row when the count is odd.
+  `repo` and `trailers` may be missing (Mirage is private: say no more than stillsun.world does).
+  `projects` are one line each. Every project has a `blurb` (what the home shows) and `areas` (what the filter
   uses). The longer `tagline`, `description` and `features` feed the crawler copy and `me.txt`.
 - **`socials` is the one link set**: footer, journal platforms and JSON-LD read it.
 - **YouTube data is live, with a static fallback.** `services/ral-gate` refreshes a snapshot every

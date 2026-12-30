@@ -53,7 +53,8 @@ export async function meText(): Promise<string> {
   for (const p of featuredProjects) {
     push(`### ${p.name} — ${p.tagline.en}`, "", p.description.en, "");
     push(...p.features.map((f) => `- ${f.en}`));
-    push(`- Stack: ${p.stack.join(", ")}`, `- Site: ${p.site}`, `- Code: ${p.repo}`);
+    push(`- Stack: ${p.stack.join(", ")}`, `- Site: ${p.site}`);
+    if (p.repo) push(`- Code: ${p.repo}`);
     for (const tr of p.trailers) push(`- Video: ${tr.title.en} — ${watchUrl(tr.id)}`);
     push("");
   }

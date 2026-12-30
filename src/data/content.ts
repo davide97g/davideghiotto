@@ -48,7 +48,8 @@ export interface FeaturedProjectEntry {
   name: string;
   logo: string;
   site: string;
-  repo: string;
+  /** Absent when the code is private. */
+  repo?: string;
   /** Its own accent, swapped in for `--primary` inside the card. A complete colour. */
   brand: string;
   areas: ProjectArea[];
@@ -201,7 +202,7 @@ export const ui = {
       web: { en: "Web", it: "Web" },
       hardware: { en: "Hardware", it: "Hardware" },
     },
-    trailer: { en: "Trailer", it: "Trailer" },
+    trailer: { en: "Video", it: "Video" },
     source: { en: "Code", it: "Codice" },
     soon: { en: "In progress", it: "In sviluppo" },
   },
@@ -508,6 +509,126 @@ export const covers = [
  * history if it comes back.
  */
 export const featuredProjects: FeaturedProjectEntry[] = [
+  {
+    id: "mirage",
+    name: "Mirage",
+    logo: "/mirage.svg",
+    site: "https://stillsun.world/",
+    brand: "#e8c42c",
+    areas: ["web"],
+    blurb: {
+      en: "A role-playing game that runs in the browser, under a sun that never moves. The waiting list for the beta is open.",
+      it: "Un gioco di ruolo nel browser, sotto un sole che non si muove mai. La lista d'attesa per la beta è aperta.",
+    },
+    tagline: {
+      en: "A role-playing game under a sun that never moves.",
+      it: "Un gioco di ruolo sotto un sole che non si muove mai.",
+    },
+    description: {
+      en: "A 3D role-playing game that runs in the browser, written in TypeScript and three.js, with its own world, music and voices. It is in closed beta: the site takes the emails of whoever wants to get in.",
+      it: "Un gioco di ruolo 3D che gira nel browser, scritto in TypeScript e three.js, con un mondo, una musica e delle voci sue. È in beta chiusa: il sito raccoglie le email di chi vuole entrare.",
+    },
+    meta: [{ label: { en: "Status", it: "Stato" }, value: { en: "Closed beta", it: "Beta chiusa" }, accent: true }],
+    features: [
+      { en: "Runs in the browser, nothing to install", it: "Gira nel browser, niente da installare" },
+      { en: "Played in English", it: "Si gioca in inglese" },
+    ],
+    stack: ["TypeScript", "three.js", "Bun"],
+    trailers: [],
+    shots: [
+      {
+        avif: "/shot-mirage.avif",
+        fallback: "/shot-mirage.jpg",
+        alt: {
+          en: "Mirage: a golden bas-relief of a sleeping face in profile, a snake at its lips, next to the name of the game.",
+          it: "Mirage: un bassorilievo dorato con un volto di profilo che dorme, un serpente alle labbra, accanto al nome del gioco.",
+        },
+      },
+    ],
+  },
+  {
+    id: "echo-dot",
+    name: "Echo Dot",
+    logo: "/echo-dot.svg",
+    site: "https://homelab.davideghiotto.it/#jarvis",
+    repo: "https://github.com/davide97g/homelab/tree/main/apps/tv/jarvis-line",
+    brand: "#22d3ee",
+    areas: ["ai", "hardware"],
+    blurb: {
+      en: "An Amazon Echo Dot running other software. I say \"Hey Jarvis\" and Claude answers instead of Alexa.",
+      it: "Un Echo Dot di Amazon con dentro un altro software. Dico «Hey Jarvis» e al posto di Alexa risponde Claude.",
+    },
+    tagline: {
+      en: "Hey Jarvis, and Claude picks up.",
+      it: "Hey Jarvis, e risponde Claude.",
+    },
+    description: {
+      en: "An unlocked third-generation Echo Dot. The wake word opens a real Claude Code voice call on the mini PC at home: it knows the state of the homelab, drives the TV, keeps timers and the shopping list, and works on my repositories, publishing only after I say yes.",
+      it: "Un Echo Dot di terza generazione, sbloccato. La parola di attivazione apre una vera chiamata vocale di Claude Code sul mini PC di casa: sa come sta l'homelab, comanda la TV, tiene timer e lista della spesa, e lavora sui miei repository, pubblicando solo dopo il mio sì.",
+    },
+    meta: [{ label: { en: "Status", it: "Stato" }, value: { en: "In use at home", it: "In uso in casa" }, accent: true }],
+    features: [
+      { en: "A real conversation: it goes on as long as needed, then hangs up by itself", it: "Una conversazione vera: va avanti finché serve, poi riattacca da sola" },
+      { en: "Speaks first when a server has a problem", it: "Parla per prima quando un server ha un problema" },
+      { en: "Finds a film scene from its description and plays it on the TV", it: "Trova la scena di un film da come la descrivi e la mette sulla TV" },
+    ],
+    stack: ["Echo Dot 3", "Claude Code", "Home Assistant", "Parakeet", "Piper", "Python"],
+    trailers: [],
+    shots: [
+      {
+        avif: "/shot-echo-dot.avif",
+        fallback: "/shot-echo-dot.jpg",
+        alt: {
+          en: "Drawing of an Echo Dot seen from above, its light ring lit in every colour.",
+          it: "Disegno di un Echo Dot visto dall'alto, con l'anello di luce acceso di tutti i colori.",
+        },
+      },
+    ],
+  },
+  {
+    id: "homelab",
+    name: "Homelab",
+    logo: "/homelab.svg",
+    site: "https://homelab.davideghiotto.it/",
+    repo: "https://github.com/davide97g/homelab",
+    brand: "#f6821f",
+    areas: ["ai", "web", "hardware"],
+    blurb: {
+      en: "A small data centre at home: a mini PC and a NAS running films, photos, monitoring and local AI.",
+      it: "Un piccolo data centre in casa: un mini PC e un NAS che reggono film, foto, monitoraggio e AI locale.",
+    },
+    tagline: {
+      en: "A small data centre at home, run like production.",
+      it: "Un piccolo data centre in casa, gestito come la produzione.",
+    },
+    description: {
+      en: "A mini PC and a NAS on one private network, serving 13+ self-hosted services to the house and the web. Push to main, GitHub Actions checks it, Dokploy ships it through a Cloudflare Tunnel.",
+      it: "Un mini PC e un NAS sulla stessa rete privata, che servono oltre 13 servizi self-hosted alla casa e al web. Push su main, GitHub Actions verifica, Dokploy rilascia attraverso un tunnel Cloudflare.",
+    },
+    meta: [{ label: { en: "Services", it: "Servizi" }, value: { en: "13+", it: "13+" }, accent: true }],
+    features: [
+      { en: "No inbound ports open", it: "Nessuna porta in ingresso aperta" },
+      { en: "Prometheus, Grafana and Loki, plus a public status page", it: "Prometheus, Grafana e Loki, più una status page pubblica" },
+      { en: "Automated backups with restore drills", it: "Backup automatici con prove di ripristino" },
+    ],
+    stack: ["Docker", "Dokploy", "Cloudflare", "Grafana", "Ollama"],
+    trailers: [
+      {
+        id: "G0JiXB4-XiA",
+        title: { en: "Homelab from zero: NAS and mini PC (live, in Italian)", it: "Homelab da zero: NAS e mini PC (live)" },
+      },
+    ],
+    shots: [
+      {
+        avif: "/shot-homelab.avif",
+        fallback: "/shot-homelab.jpg",
+        alt: {
+          en: "Diagram of the homelab: Cloudflare in front, passing requests to a mini PC and a NAS linked to each other.",
+          it: "Schema dell'homelab: Cloudflare davanti, che passa le richieste a un mini PC e a un NAS collegati fra loro.",
+        },
+      },
+    ],
+  },
   {
     id: "autocratico",
     name: "Autocratico",
