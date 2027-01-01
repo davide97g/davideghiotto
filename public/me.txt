@@ -19,7 +19,6 @@ writing (full notes, in English — this is where my opinions are), how I work.
 - CV as PDF: https://davideghiotto.it/cv/Davide-Ghiotto-CV-EN.pdf (Italian: https://davideghiotto.it/cv/Davide-Ghiotto-CV-IT.pdf)
 - CV as JSON Resume: https://davideghiotto.it/cv.json
 - Salary history, public: https://davideghiotto.it/ral
-- Design system I built and use: https://duckui.davideghiotto.it/
 
 ## CV
 
@@ -132,17 +131,6 @@ Designed, 3D-printed and assembled by hand: 22 hot-swap keys, three knobs, an OL
 - LEGO-style 3D assembly instructions generated with Claude Code
 - [keybordy.davideghiotto.it](https://keybordy.davideghiotto.it/) · [GitHub](https://github.com/davide97g/keybordy)
 - _ESP32-S3, KiCad, C++, 3D printing, three.js_
-
-#### duck/ui — A dark-first, holographic design system
-_Design system_
-Ongoing
-
-A shadcn-compatible component registry — sticker cards, holo buttons, HUD labels, prose — that this site and other projects install and own.
-
-- Installed with npx shadcn add @duck/<name>, themed entirely through tokens
-- Replacing the Radix layer cut this site from 47 to 17 runtime dependencies
-- [duckui.davideghiotto.it](https://duckui.davideghiotto.it/)
-- _React, Tailwind v4, shadcn, Design tokens_
 
 ### Technical skills
 

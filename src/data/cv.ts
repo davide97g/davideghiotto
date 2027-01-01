@@ -305,30 +305,6 @@ export const cv = {
         { label: "GitHub", url: "https://github.com/davide97g/keybordy" },
       ],
     },
-    {
-      name: "duck/ui",
-      kind: { en: "Design system", it: "Design system" },
-      tagline: {
-        en: "A dark-first, holographic design system",
-        it: "Un design system dark-first e olografico",
-      },
-      summary: {
-        en: "A shadcn-compatible component registry — sticker cards, holo buttons, HUD labels, prose — that this site and other projects install and own.",
-        it: "Un registry di componenti compatibile con shadcn — sticker card, bottoni olografici, label HUD, prosa — che questo sito e altri progetti installano e possiedono.",
-      },
-      highlights: {
-        en: [
-          "Installed with npx shadcn add @duck/<name>, themed entirely through tokens",
-          "Replacing the Radix layer cut this site from 47 to 17 runtime dependencies",
-        ],
-        it: [
-          "Si installa con npx shadcn add @duck/<nome>, temi interamente a token",
-          "Sostituire lo strato Radix ha portato questo sito da 47 a 17 dipendenze runtime",
-        ],
-      },
-      tags: ["React", "Tailwind v4", "shadcn", "Design tokens"],
-      links: [{ label: "duckui.davideghiotto.it", url: "https://duckui.davideghiotto.it/" }],
-    },
   ]),
   skills: list<CvSkillGroup>([
     {

@@ -44,7 +44,7 @@ or decorative markers.**
 - Tokens are at the top of `src/index.css`. `--ground` is the plum-grey under the hero and footer,
   `--live` the green status dot and focus ring, `--gutter` the page margin, `--edge` the margin that
   lines a full-bleed block up with the centred content column.
-- `src/components/ui/*` began as duck/ui components (`components.json` still points at the registry)
+- `src/components/ui/*` began as duck/ui components
   and is owned code here: the tokens restyle it, call sites do not. `HoloButton` is the button,
   `variant="primary"` is off-white. `RalGate` is the reference form: errors live in the field.
 - Colour comes from the ribbons and from the content (screenshots, posters), never from chrome.

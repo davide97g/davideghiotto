@@ -84,8 +84,6 @@ export const bio = {
   github: "davide97g",
   instagram: "ai_quack",
   workshop: "https://dacoder.it",
-  /** The design system I built; me.txt links it. */
-  duckUi: "https://duckui.davideghiotto.it/",
 };
 
 export type SocialId = "linkedin" | "github" | "youtube" | "instagram" | "site";

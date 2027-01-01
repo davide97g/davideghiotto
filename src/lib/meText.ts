@@ -7,7 +7,7 @@
  * by `scripts/generate-me.ts` (run with vite-node, which resolves `@/` and the
  * journal glob); `src/lib/meText.test.ts` fails when the committed file drifts.
  */
-import { bio, featuredProjects, principles, projects, socials } from "@/data/content";
+import { featuredProjects, principles, projects, socials } from "@/data/content";
 import { cv, cvMarkdown, pdfPath, SITE } from "@/data/cv";
 import { journalPosts, loadPostBody } from "@/data/journal";
 import { channel, videos, watchUrl } from "@/data/youtube";
@@ -43,7 +43,6 @@ export async function meText(): Promise<string> {
     `- CV as PDF: ${SITE}${pdfPath("en")} (Italian: ${SITE}${pdfPath("it")})`,
     `- CV as JSON Resume: ${SITE}/cv.json`,
     `- Salary history, public: ${SITE}/ral`,
-    `- Design system I built and use: ${bio.duckUi}`,
     ""
   );
 

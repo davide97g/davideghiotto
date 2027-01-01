@@ -110,17 +110,6 @@ Designed, 3D-printed and assembled by hand: 22 hot-swap keys, three knobs, an OL
 - [keybordy.davideghiotto.it](https://keybordy.davideghiotto.it/) · [GitHub](https://github.com/davide97g/keybordy)
 - _ESP32-S3, KiCad, C++, 3D printing, three.js_
 
-### duck/ui — A dark-first, holographic design system
-_Design system_
-Ongoing
-
-A shadcn-compatible component registry — sticker cards, holo buttons, HUD labels, prose — that this site and other projects install and own.
-
-- Installed with npx shadcn add @duck/<name>, themed entirely through tokens
-- Replacing the Radix layer cut this site from 47 to 17 runtime dependencies
-- [duckui.davideghiotto.it](https://duckui.davideghiotto.it/)
-- _React, Tailwind v4, shadcn, Design tokens_
-
 ## Technical skills
 
 - **Frontend:** React, Next.js, TypeScript, Angular, Vue 3, JavaScript, HTML, CSS

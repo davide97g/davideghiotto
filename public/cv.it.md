@@ -110,17 +110,6 @@ Progettata, stampata in 3D e montata a mano: 22 switch hot-swap, tre manopole, u
 - [keybordy.davideghiotto.it](https://keybordy.davideghiotto.it/) · [GitHub](https://github.com/davide97g/keybordy)
 - _ESP32-S3, KiCad, C++, 3D printing, three.js_
 
-### duck/ui — Un design system dark-first e olografico
-_Design system_
-In corso
-
-Un registry di componenti compatibile con shadcn — sticker card, bottoni olografici, label HUD, prosa — che questo sito e altri progetti installano e possiedono.
-
-- Si installa con npx shadcn add @duck/<nome>, temi interamente a token
-- Sostituire lo strato Radix ha portato questo sito da 47 a 17 dipendenze runtime
-- [duckui.davideghiotto.it](https://duckui.davideghiotto.it/)
-- _React, Tailwind v4, shadcn, Design tokens_
-
 ## Competenze tecniche
 
 - **Frontend:** React, Next.js, TypeScript, Angular, Vue 3, JavaScript, HTML, CSS
